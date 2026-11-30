@@ -46,17 +46,16 @@
 	],
 	"devDependencies": {
 		"@arethetypeswrong/cli": "0.18.5",
-		"@doc-kit/cli": "1.0.5",
-		"@doc-kit/generator-react": "0.5.0",
-		"@docov/cli": "0.1.1",
-		"@lavamoat/harden": "0.8.1",
-		"@node-core/ui-components": "1.8.1",
-		"@oxlint/plugins": "1.89.0",
+		"@doc-kit/cli": "1.1.1",
+		"@doc-kit/generator-react": "0.5.3",
+		"@docov/cli": "0.2.2",
+		"@lavamoat/harden": "0.9.0",
+		"@oxlint/plugins": "1.94.0",
 		"@types/node": "26.6.6",
 		"@types/semver": "7.8.0",
-		"knip": "6.44.1",
-		"oxfmt": "0.74.0",
-		"oxlint": "1.91.0",
+		"knip": "6.45.1",
+		"oxfmt": "0.79.0",
+		"oxlint": "1.93.0",
 		"publint": "0.3.25",
 		"readme-assert": "10.1.3",
 		"sirv-cli": "3.0.1",
@@ -65,7 +64,8 @@
 		"yaml": "2.9.1"
 	},
 	"overrides": {
-		"hast-util-raw": "9.1.0"
+		"hast-util-raw": "9.1.0",
+		"@rolldown/binding-wasm32-wasi": "1.2.18"
 	},
 	"devEngines": {
 		"packageManager": {
