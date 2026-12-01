@@ -15,7 +15,7 @@
 	"v26": {
 		"codename": "Lithium",
 		"lts": {
-			"newest": "26.13.1",
+			"newest": "26.14.0",
 			"oldest": "26.13.0"
 		},
 		"phases": {
@@ -41,7 +41,7 @@
 	"v24": {
 		"codename": "Krypton",
 		"lts": {
-			"newest": "24.22.3",
+			"newest": "24.23.0",
 			"oldest": "24.11.0"
 		},
 		"phases": {
