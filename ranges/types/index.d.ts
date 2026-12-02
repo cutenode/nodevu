@@ -40,9 +40,7 @@ export type Range = {
 };
 /**
  * A range of versions. The fields a range doesn't have, or has nothing to
- * point to, are `undefined`. `versions`, `newest` and `oldest`, and the `all`
- * range's `newestLts` and `newestSecurity`, have a `v`; the other LTS and
- * security fields come from `@nodevu/core` without one.
+ * point to, are `undefined`. Every version has a `v`, such as `'v20.18.0'`.
  *
  * @public
  * @example

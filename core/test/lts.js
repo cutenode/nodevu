@@ -47,8 +47,8 @@ describe('LTS data when schedule.json and index.json disagree', async () => {
 
 		assert.ok(data.v27.support);
 		assert.deepStrictEqual(data.v27.support.lts, {
-			newest: '27.2.0',
-			oldest: '27.1.0',
+			newest: 'v27.2.0',
+			oldest: 'v27.1.0',
 		});
 		assert.deepStrictEqual(data.v27.releases['v27.1.0'].lts.isLts, true);
 	});
@@ -63,7 +63,7 @@ describe('LTS data when schedule.json and index.json disagree', async () => {
 		);
 
 		assert.ok(data.v27.support);
-		assert.deepStrictEqual(data.v27.support.lts, { oldest: '27.0.0' });
+		assert.deepStrictEqual(data.v27.support.lts, { oldest: 'v27.0.0' });
 	});
 
 	it('should not crash on an LTS release in a line without a schedule entry', async () => {
@@ -99,8 +99,8 @@ describe('LTS data when schedule.json and index.json disagree', async () => {
 		assert.ok(data.v22.support);
 		assert.deepStrictEqual(data.v23.support.lts, undefined);
 		assert.deepStrictEqual(data.v22.support.lts, {
-			newest: '22.11.0',
-			oldest: '22.11.0',
+			newest: 'v22.11.0',
+			oldest: 'v22.11.0',
 		});
 	});
 });

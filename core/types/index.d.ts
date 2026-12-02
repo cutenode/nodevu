@@ -236,7 +236,7 @@ export type Data = Record<string, ReleaseLine>;
  * ```js
  * const data = await core({ now: '2025-10-30' });
  * data.v20.support.codename; // 'Iron'
- * data.v20.support.lts.oldest; // '20.9.0'
+ * data.v20.support.lts.oldest; // 'v20.9.0'
  * ```
  *
  * @typedef {object} Support

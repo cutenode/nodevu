@@ -72,8 +72,8 @@ describe('check that we get the values we expect from values that should not eve
 		const staticData = await nodevu();
 		assert.ok(staticData.v14.support?.lts);
 		assert.deepStrictEqual(staticData.v14.support.codename, 'Fermium');
-		assert.deepStrictEqual(staticData.v14.support.lts.newest, '14.21.3');
-		assert.deepStrictEqual(staticData.v14.support.lts.oldest, '14.15.0');
+		assert.deepStrictEqual(staticData.v14.support.lts.newest, 'v14.21.3');
+		assert.deepStrictEqual(staticData.v14.support.lts.oldest, 'v14.15.0');
 		assert.deepStrictEqual(
 			staticData.v14.support.phases.dates.start,
 			'2020-04-21',
@@ -113,25 +113,25 @@ describe('check that we get the values we expect from values that should not eve
 		const staticData = await nodevu();
 
 		const v12AllSecurityReleases = [
-			'12.22.11',
-			'12.22.9',
-			'12.22.7',
-			'12.22.6',
-			'12.22.5',
-			'12.22.4',
-			'12.22.2',
-			'12.22.1',
-			'12.21.0',
-			'12.19.1',
-			'12.18.4',
-			'12.18.0',
-			'12.15.0',
-			'12.14.0',
-			'12.8.1',
+			'v12.22.11',
+			'v12.22.9',
+			'v12.22.7',
+			'v12.22.6',
+			'v12.22.5',
+			'v12.22.4',
+			'v12.22.2',
+			'v12.22.1',
+			'v12.21.0',
+			'v12.19.1',
+			'v12.18.4',
+			'v12.18.0',
+			'v12.15.0',
+			'v12.14.0',
+			'v12.8.1',
 		];
 
 		assert.deepStrictEqual(staticData.v12.security.all, v12AllSecurityReleases);
-		assert.deepStrictEqual(staticData.v12.security.newest, '12.22.11');
-		assert.deepStrictEqual(staticData.v12.security.oldest, '12.8.1');
+		assert.deepStrictEqual(staticData.v12.security.newest, 'v12.22.11');
+		assert.deepStrictEqual(staticData.v12.security.oldest, 'v12.8.1');
 	});
 });
