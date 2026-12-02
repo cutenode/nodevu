@@ -7,6 +7,7 @@ import { describe, it } from 'node:test';
 import { parse } from 'yaml';
 
 import docKit from '../doc-kit.config.mjs';
+import { lockstepRanges } from '../tools/release/ranges.mjs';
 
 /**
  * Reads a file relative to the repository root.
@@ -193,5 +194,47 @@ describe('the workspace list', () => {
 			for (const path of expected)
 				assert.ok(paths.includes(path), `${ws}: ${path}`);
 		}
+	});
+});
+
+// the modules release in lockstep, so each depends on the others' current
+// version. tools/release/ranges.mjs keeps the release branch that way
+describe('the ranges the modules depend on each other with', () => {
+	/** @type {Map<string, import('../tools/release/ranges.mjs').Manifest>} */
+	const manifests = new Map(
+		workspaces.map((ws) => [
+			`${ws}/package.json`,
+			JSON.parse(read(`${ws}/package.json`)),
+		]),
+	);
+
+	it("match each module's version; run node tools/release/ranges.mjs to fix them", () => {
+		assert.deepStrictEqual([...lockstepRanges(manifests).keys()], []);
+	});
+
+	it('follow a bumped module into every field that names it', () => {
+		const core = manifests.get('core/package.json');
+
+		assert.ok(core);
+
+		const changed = lockstepRanges(
+			new Map(manifests).set('core/package.json', {
+				...core,
+				version: '99.0.0',
+			}),
+		);
+
+		assert.deepStrictEqual([...changed.keys()].sort(), [
+			'newest/package.json',
+			'oldest/package.json',
+			'ranges/package.json',
+			'static/package.json',
+		]);
+
+		const { devDependencies, peerDependencies } =
+			changed.get('static/package.json') ?? {};
+
+		assert.equal(devDependencies?.['@nodevu/core'], '^99.0.0');
+		assert.equal(peerDependencies?.['@nodevu/core'], '^99.0.0');
 	});
 });

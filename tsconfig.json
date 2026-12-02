@@ -21,6 +21,7 @@
 		"static/util/dev/*.js",
 		"translate/examples/*.js",
 		"tools/harden/**/*.mjs",
+		"tools/release/*.mjs",
 		"doc-kit.config.mjs"
 	],
 	"references": [

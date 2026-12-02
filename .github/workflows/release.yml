@@ -2,7 +2,8 @@ name: release
 
 on:
   push:
-    branches: [main]
+    # release/v* runs the ranges job on each push uppt makes to a release branch
+    branches: [main, 'release/v*']
   pull_request:
     types: [closed]
     branches: [main]
@@ -44,6 +45,34 @@ jobs:
             static
             !fixtures
             !translate
+
+  # uppt bumps each module's version on the release branch but not the ranges
+  # the modules depend on each other with. tools/release/ranges.mjs commits
+  # them. The next push to main makes uppt rebuild the branch without that
+  # commit, and its push brings this job back. It leaves package-lock.json
+  # alone, since uppt won't rebuild a branch that changes other files.
+  ranges:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # check out the release branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          permission-contents: write # commit the ranges to the release branch
+      - run: node tools/release/ranges.mjs
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
   # The release PR was merged: tag the squash commit, cut a GitHub release
   # from the PR body, and dispatch the publish workflow. The `release/v`
