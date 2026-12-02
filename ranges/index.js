@@ -114,7 +114,7 @@ const defaultRangesObject = {
  *
  * const { eol } = await ranges(['eol']);
  *
- * eol.oldest; // 'v0.8.0'
+ * eol.oldest; // 'v0.1.14'
  * eol.newestSecurity; // undefined, `eol` has no security fields
  * ```
  */

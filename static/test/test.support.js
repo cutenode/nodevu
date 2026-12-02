@@ -16,6 +16,9 @@ function check(data) {
 	assert.deepStrictEqual(data.v12.lts?.newest, 'v12.22.12');
 	assert.deepStrictEqual(data.v9.phases.current, 'end');
 	assert.deepStrictEqual(data.v8.phases.current, 'end');
+	// lines the release schedule doesn't list, which have no phase dates
+	assert.deepStrictEqual(data['v0.11'].phases, { dates: {}, current: 'end' });
+	assert.deepStrictEqual(data['v0.1'].phases, { dates: {}, current: 'end' });
 }
 
 describe('test known data in support.json export, being called from the default require', async () => {

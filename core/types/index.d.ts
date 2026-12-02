@@ -135,7 +135,9 @@ export type ReleaseLine = {
     releases: Record<string, Release>;
     /**
      * Only present when the release schedule has a
-     * start date for the line.
+     * start date for the line, or when it doesn't and the line or a newer one
+     * has ended, like `v0.7`. Those lines are in the `'end'` phase, with no
+     * phase dates.
      */
     support?: Support;
     /**
@@ -303,7 +305,9 @@ export type Data = Record<string, ReleaseLine>;
  * @property {Record<string, Release>} releases Every release in the line,
  *   newest first, keyed by version, such as `v17.6.0`.
  * @property {Support} [support] Only present when the release schedule has a
- *   start date for the line.
+ *   start date for the line, or when it doesn't and the line or a newer one
+ *   has ended, like `v0.7`. Those lines are in the `'end'` phase, with no
+ *   phase dates.
  * @property {Security} security The line's security releases.
  */
 /**
