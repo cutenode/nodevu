@@ -8,7 +8,7 @@ import oldest from '@nodevu/oldest';
 import opt from '@nodevu/opt';
 import parsefiles, { type ParsedFile } from '@nodevu/parsefiles';
 import ranges, { type Range } from '@nodevu/ranges';
-import nodevuStatic from '@nodevu/static';
+import nodevuStatic, { lineName } from '@nodevu/static';
 import translate from '@nodevu/translate';
 import { fetch as undiciFetch } from 'undici';
 
@@ -41,6 +41,9 @@ export async function check(): Promise<void> {
 	const file: ParsedFile = parsefiles('linux-x64', '17.6.0');
 	const index: IndexRelease[] = await fetchindex(opt());
 	const offline: Data = nodevuStatic.default;
+	lineName('gallium') satisfies string;
+	// @ts-expect-error the name is a string
+	lineName(16);
 
 	console.log(phase, major, lts, security, all, current, file, index, offline);
 }
