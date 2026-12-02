@@ -1,5 +1,9 @@
 {
 	"extends": "../tsconfig.base.json",
 	"include": ["index.js", "util/prod/*.js"],
-	"references": [{ "path": "../fetchindex" }, { "path": "../parsefiles" }]
+	"references": [
+		{ "path": "../fetchindex" },
+		{ "path": "../opt" },
+		{ "path": "../parsefiles" }
+	]
 }

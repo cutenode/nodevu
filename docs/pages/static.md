@@ -52,7 +52,7 @@ support[lineName('16,0')].codename; //=> 'Gallium'
 ## `static.support`
 
 - Type: {Object} The [`support`](core.md#linesupport) object of each release
-  line. A line the release schedule doesn't list has none.
+  line. A line `@nodevu/core` gives no `support` has none.
 
 ## `static.lineName(name)`
 

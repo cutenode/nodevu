@@ -41,7 +41,7 @@ describe('core', async () => {
 				for (const { releases, security } of Object.values(data)) {
 					const flagged = Object.values(releases)
 						.filter((release) => release.security.isSecurity)
-						.map((release) => release.semver.raw);
+						.map((release) => `v${release.semver.raw}`);
 
 					assert.deepStrictEqual(
 						security.all,
@@ -74,8 +74,36 @@ describe('core', async () => {
 					}
 
 					assert.ok(semver.gte(newest, oldest), `${newest} < ${oldest}`);
-					assert.strictEqual(releases[`v${newest}`].lts.isLts, true);
-					assert.strictEqual(releases[`v${oldest}`].lts.isLts, true);
+					assert.strictEqual(releases[newest].lts.isLts, true);
+					assert.strictEqual(releases[oldest].lts.isLts, true);
+				}
+			}),
+		);
+	});
+
+	it('should start every version it returns with a v', async () => {
+		await fc.assert(
+			fc.asyncProperty(day(), async (now) => {
+				// Arrange
+				const options = at(now);
+
+				// Act
+				const data = await nodevu(options);
+
+				// Assert
+				for (const { releases, security, support } of Object.values(data)) {
+					const versions = [
+						...Object.keys(releases),
+						...security.all,
+						security.newest,
+						security.oldest,
+						support?.lts?.newest,
+						support?.lts?.oldest,
+					].filter((version) => version !== undefined);
+
+					for (const version of versions) {
+						assert.match(version, /^v\d/);
+					}
 				}
 			}),
 		);

@@ -15,8 +15,8 @@
 	"v26": {
 		"codename": "Lithium",
 		"lts": {
-			"newest": "26.14.0",
-			"oldest": "26.13.0"
+			"newest": "v26.14.0",
+			"oldest": "v26.13.0"
 		},
 		"phases": {
 			"dates": {
@@ -41,8 +41,8 @@
 	"v24": {
 		"codename": "Krypton",
 		"lts": {
-			"newest": "24.23.0",
-			"oldest": "24.11.0"
+			"newest": "v24.23.0",
+			"oldest": "v24.11.0"
 		},
 		"phases": {
 			"dates": {
@@ -67,8 +67,8 @@
 	"v22": {
 		"codename": "Jod",
 		"lts": {
-			"newest": "22.23.5",
-			"oldest": "22.11.0"
+			"newest": "v22.23.5",
+			"oldest": "v22.11.0"
 		},
 		"phases": {
 			"dates": {
@@ -93,8 +93,8 @@
 	"v20": {
 		"codename": "Iron",
 		"lts": {
-			"newest": "20.20.2",
-			"oldest": "20.9.0"
+			"newest": "v20.20.2",
+			"oldest": "v20.9.0"
 		},
 		"phases": {
 			"dates": {
@@ -119,8 +119,8 @@
 	"v18": {
 		"codename": "Hydrogen",
 		"lts": {
-			"newest": "18.20.8",
-			"oldest": "18.12.0"
+			"newest": "v18.20.8",
+			"oldest": "v18.12.0"
 		},
 		"phases": {
 			"dates": {
@@ -145,8 +145,8 @@
 	"v16": {
 		"codename": "Gallium",
 		"lts": {
-			"newest": "16.20.2",
-			"oldest": "16.13.0"
+			"newest": "v16.20.2",
+			"oldest": "v16.13.0"
 		},
 		"phases": {
 			"dates": {
@@ -171,8 +171,8 @@
 	"v14": {
 		"codename": "Fermium",
 		"lts": {
-			"newest": "14.21.3",
-			"oldest": "14.15.0"
+			"newest": "v14.21.3",
+			"oldest": "v14.15.0"
 		},
 		"phases": {
 			"dates": {
@@ -197,8 +197,8 @@
 	"v12": {
 		"codename": "Erbium",
 		"lts": {
-			"newest": "12.22.12",
-			"oldest": "12.13.0"
+			"newest": "v12.22.12",
+			"oldest": "v12.13.0"
 		},
 		"phases": {
 			"dates": {
@@ -223,8 +223,8 @@
 	"v10": {
 		"codename": "Dubnium",
 		"lts": {
-			"newest": "10.24.1",
-			"oldest": "10.13.0"
+			"newest": "v10.24.1",
+			"oldest": "v10.13.0"
 		},
 		"phases": {
 			"dates": {
@@ -249,8 +249,8 @@
 	"v8": {
 		"codename": "Carbon",
 		"lts": {
-			"newest": "8.17.0",
-			"oldest": "8.9.0"
+			"newest": "v8.17.0",
+			"oldest": "v8.9.0"
 		},
 		"phases": {
 			"dates": {
@@ -275,8 +275,8 @@
 	"v6": {
 		"codename": "Boron",
 		"lts": {
-			"newest": "6.17.1",
-			"oldest": "6.9.0"
+			"newest": "v6.17.1",
+			"oldest": "v6.9.0"
 		},
 		"phases": {
 			"dates": {
@@ -301,8 +301,8 @@
 	"v4": {
 		"codename": "Argon",
 		"lts": {
-			"newest": "4.9.1",
-			"oldest": "4.2.0"
+			"newest": "v4.9.1",
+			"oldest": "v4.2.0"
 		},
 		"phases": {
 			"dates": {
@@ -323,6 +323,12 @@
 			"current": "end"
 		}
 	},
+	"v0.11": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
 	"v0.10": {
 		"phases": {
 			"dates": {
@@ -332,12 +338,60 @@
 			"current": "end"
 		}
 	},
+	"v0.9": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
 	"v0.8": {
 		"phases": {
 			"dates": {
 				"start": "2012-06-25",
 				"end": "2014-07-31"
 			},
+			"current": "end"
+		}
+	},
+	"v0.7": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.6": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.5": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.4": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.3": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.2": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.1": {
+		"phases": {
+			"dates": {},
 			"current": "end"
 		}
 	}

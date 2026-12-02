@@ -21,7 +21,7 @@ const supportData = require('./data/support.json');
  * ```js
  * const { default: data } = require('@nodevu/static');
  *
- * data.v16.security.newest; // '16.20.2'
+ * data.v16.security.newest; // 'v16.20.2'
  * ```
  */
 module.exports.default = /** @type {import('@nodevu/core').Data} */ (
@@ -52,7 +52,7 @@ module.exports.releases =
  * ```js
  * const { security } = require('@nodevu/static');
  *
- * security.v16.oldest; // '16.4.1'
+ * security.v16.oldest; // 'v16.4.1'
  * ```
  */
 module.exports.security =

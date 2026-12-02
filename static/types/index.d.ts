@@ -15,7 +15,7 @@
  * ```js
  * const { default: data } = require('@nodevu/static');
  *
- * data.v16.security.newest; // '16.20.2'
+ * data.v16.security.newest; // 'v16.20.2'
  * ```
  */
 declare const _default: import("@nodevu/core").Data;

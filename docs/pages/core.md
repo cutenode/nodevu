@@ -53,7 +53,7 @@ request, use [`@nodevu/static`](static.md).
 ## Release lines
 
 Each release line in the result has `releases` and `security`, and `support`
-when the release schedule lists the line.
+when the release schedule lists the line or the line has ended.
 
 ### `line.releases`
 
@@ -66,12 +66,14 @@ version twice, the first entry wins.
 ### `line.support`
 
 - Type: {Object} Only present when the release schedule has a start date for
-  the line.
+  the line, or when it doesn't and the line or a newer one has ended. The
+  schedule starts at `v0.8` and leaves out the odd `0.x` lines, so those lines,
+  like `v0.7`, are in the `'end'` phase, with no phase dates.
   - `codename` {string} The LTS codename, such as `'Iron'`. Only present on
     lines that have one.
   - `lts` {Object} Only present when the schedule has an LTS date for the
     line, or the index flags one of its releases as LTS.
-    - `newest` {string} The newest LTS release, such as `'20.18.0'`. Usually
+    - `newest` {string} The newest LTS release, such as `'v20.18.0'`. Usually
       the newest release in the line.
     - `oldest` {string} The first release flagged as LTS.
   - `phases` {Object}
@@ -90,7 +92,7 @@ version twice, the first entry wins.
 
 - Type: {Object}
   - `all` {string[]} Every security release in the line, newest first, such
-    as `['17.7.2', '17.3.1']`.
+    as `['v17.7.2', 'v17.3.1']`.
   - `newest` {string} The newest security release. Not present when the line
     has none.
   - `oldest` {string} The oldest security release. Not present when the line

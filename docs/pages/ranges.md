@@ -53,10 +53,7 @@ Each range has the versions in it, newest first, and the newest and oldest
 of them. A field with nothing to point to, like `oldestSecurity` on a line
 that hasn't had a security release, is `undefined`, and left out of JSON.
 
-The releases in `versions`, and `newest`, `oldest`, `newestLts`, and
-`newestSecurity` in the `all` range, are versions with a `v`, such as
-`'v20.18.0'`. The other LTS and security fields come from
-[`@nodevu/core`](core.md#linesupport), without one, such as `'20.9.0'`.
+Every version in a range has a `v`, such as `'v20.18.0'`.
 
 ### `data.all`
 

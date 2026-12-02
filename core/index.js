@@ -13,7 +13,7 @@
 const { DateTime } = require('luxon');
 const semver = require('semver');
 const parsefiles = require('@nodevu/parsefiles');
-const optionsParser = require('./util/prod/optionsParser');
+const opt = require('@nodevu/opt');
 const versionFetcher = require('@nodevu/fetchindex');
 const scheduleFetcher = require('./util/prod/schedule');
 
@@ -32,7 +32,7 @@ const scheduleFetcher = require('./util/prod/schedule');
  */
 
 /**
- * What `core` takes: where to fetch the data from, and the date to work out phases on.
+ * The options `core` takes, which `@nodevu/opt` defines: where to fetch the data from, and the date to work out phases on.
  *
  * @public
  * @example
@@ -43,15 +43,7 @@ const scheduleFetcher = require('./util/prod/schedule');
  * });
  * ```
  *
- * @typedef {object} Options
- * @property {Fetch} [fetch] The `fetch` implementation to request the
- *   data with. Defaults to `globalThis.fetch`.
- * @property {string | import('luxon').DateTime} [now] An ISO 8601 date to work
- *   out each release line's phase against. Defaults to now.
- * @property {object} [urls] The URLs to fetch the data from. Each defaults to
- *   the one nodejs.org or the nodejs/Release repo publishes.
- * @property {string} [urls.index] The full URL of the release index.
- * @property {string} [urls.schedule] The full URL of the release schedule.
+ * @typedef {import('@nodevu/opt').Options} Options
  */
 
 /**
@@ -94,7 +86,7 @@ const scheduleFetcher = require('./util/prod/schedule');
  * ```js
  * const data = await core({ now: '2025-10-30' });
  * data.v20.support.codename; // 'Iron'
- * data.v20.support.lts.oldest; // '20.9.0'
+ * data.v20.support.lts.oldest; // 'v20.9.0'
  * ```
  *
  * @typedef {object} Support
@@ -192,7 +184,9 @@ const scheduleFetcher = require('./util/prod/schedule');
  * @property {Record<string, Release>} releases Every release in the line,
  *   newest first, keyed by version, such as `v17.6.0`.
  * @property {Support} [support] Only present when the release schedule has a
- *   start date for the line.
+ *   start date for the line, or when it doesn't and the line or a newer one
+ *   has ended, like `v0.7`. Those lines are in the `'end'` phase, with no
+ *   phase dates.
  * @property {Security} security The line's security releases.
  */
 
@@ -229,7 +223,7 @@ const scheduleFetcher = require('./util/prod/schedule');
  */
 async function core(options) {
 	// parse our user's options and set up our fetch/DateTime implementations
-	const parsedOptions = optionsParser(options);
+	const parsedOptions = opt(options);
 
 	const now = DateTime.fromISO(String(parsedOptions.now));
 
@@ -243,6 +237,21 @@ async function core(options) {
 	// collect and configure our data sources
 	const versions = await versionFetcher(parsedOptions);
 	const schedule = await scheduleFetcher(parsedOptions);
+
+	// schedule.json starts at v0.8 and leaves out the odd 0.x lines. none of
+	// those outlived a newer line, so a line it has no start date for has
+	// ended once it or a newer line has
+	const newestEnded = Object.keys(schedule)
+		.filter((line) =>
+			isInPast(
+				DateTime.fromISO(schedule[line].end ?? '')
+					.diff(now)
+					.toMillis(),
+			),
+		)
+		.map((line) => semver.coerce(line))
+		.filter((line) => line !== null)
+		.sort(semver.rcompare)[0];
 
 	// instantiate our data object, to be expanded upon
 	/** @type {Data} */
@@ -266,9 +275,12 @@ async function core(options) {
 				? `v${versionSemver.major}`
 				: `v${versionSemver.major}.${versionSemver.minor}`;
 
+		// every version core returns has a `v`, like index.json's
+		const versionName = `v${versionSemver.version}`;
+
 		// index.json lists releases newest first, so the first entry for a
 		// version wins over a later one that coerces to it, like `1.0.0`
-		if (data[name]?.releases[`v${versionSemver.version}`]) {
+		if (data[name]?.releases[versionName]) {
 			continue;
 		}
 
@@ -281,8 +293,7 @@ async function core(options) {
 			data[name].releases = {};
 		}
 
-		data[name].releases[`v${versionSemver.version}`] =
-			/** @type {Release} */ ({});
+		data[name].releases[versionName] = /** @type {Release} */ ({});
 
 		// define semver object
 		const semverToReturn = {
@@ -293,52 +304,48 @@ async function core(options) {
 			line: name,
 		};
 
-		data[name].releases[`v${versionSemver.version}`].semver = semverToReturn;
+		data[name].releases[versionName].semver = semverToReturn;
 
-		data[name].releases[`v${versionSemver.version}`].releaseDate =
+		data[name].releases[versionName].releaseDate =
 			versions[version].date ?? undefined;
 
 		const modules = {
 			version: versions[version].modules ?? undefined,
 		};
 
-		data[name].releases[`v${versionSemver.version}`].modules = modules;
+		data[name].releases[versionName].modules = modules;
 
 		// define the dependencies object
-		data[name].releases[`v${versionSemver.version}`].dependencies = {};
+		data[name].releases[versionName].dependencies = {};
 
-		data[name].releases[`v${versionSemver.version}`].dependencies.npm =
+		data[name].releases[versionName].dependencies.npm =
 			versions[version].npm ?? undefined;
-		data[name].releases[`v${versionSemver.version}`].dependencies.v8 =
+		data[name].releases[versionName].dependencies.v8 =
 			versions[version].v8 ?? undefined;
-		data[name].releases[`v${versionSemver.version}`].dependencies.uv =
+		data[name].releases[versionName].dependencies.uv =
 			versions[version].uv ?? undefined;
-		data[name].releases[`v${versionSemver.version}`].dependencies.zlib =
+		data[name].releases[versionName].dependencies.zlib =
 			versions[version].zlib ?? undefined;
-		data[name].releases[`v${versionSemver.version}`].dependencies.openssl =
+		data[name].releases[versionName].dependencies.openssl =
 			versions[version].openssl ?? undefined;
 
 		// surface file information
-		data[name].releases[`v${versionSemver.version}`].files =
+		data[name].releases[versionName].files =
 			/** @type {Release['files']} */ ({});
 
 		// TODO: parse versions[version].files and convert them to URLs that can be directly accessed
-		data[name].releases[`v${versionSemver.version}`].files.available =
+		data[name].releases[versionName].files.available =
 			versions[version].files ?? [];
 
-		const availableShorthand =
-			data[name].releases[`v${versionSemver.version}`].files.available; // since we're going to be writing this a lot for assignments, it's nice to have shorthand for readability
+		const availableShorthand = data[name].releases[versionName].files.available; // since we're going to be writing this a lot for assignments, it's nice to have shorthand for readability
 
-		data[name].releases[`v${versionSemver.version}`].files.links = {};
+		data[name].releases[versionName].files.links = {};
 
-		const linksShorthand =
-			data[name].releases[`v${versionSemver.version}`].files.links; // since we're going to be writing this a lot for assignments, it's nice to have shorthand for readability
+		const linksShorthand = data[name].releases[versionName].files.links; // since we're going to be writing this a lot for assignments, it's nice to have shorthand for readability
 
 		for (const filename of Object.keys(availableShorthand)) {
 			const id =
-				data[name].releases[`v${versionSemver.version}`].files.available[
-					Number(filename)
-				];
+				data[name].releases[versionName].files.available[Number(filename)];
 
 			const parsedFile = parsefiles(id, versionSemver.version);
 
@@ -359,8 +366,19 @@ async function core(options) {
 
 		// # LTS
 		// ## define the release-line specific support object
-		if (schedule[name]?.start !== undefined) {
-			// hack-y way to skip this logic on releases that don't have a listed start
+		const isScheduled = schedule[name]?.start !== undefined;
+
+		const isPastEnd =
+			!isScheduled &&
+			newestEnded !== undefined &&
+			// the name is always a version semver can coerce, like `v0.7` or `v20`
+			semver.lte(
+				/** @type {semver.SemVer} */ (semver.coerce(name)),
+				newestEnded,
+			);
+
+		// a line that's neither in the schedule nor past its end gets no support
+		if (isScheduled || isPastEnd) {
 			if (!data[name].support) {
 				// check to see if we've already written it. if we have, we don't need to waste time on it.
 				data[name].support = /** @type {Support} */ ({});
@@ -374,7 +392,7 @@ async function core(options) {
 				// object even if schedule.json doesn't list an lts date for this line
 				if (versions[version].lts) {
 					data[name].support.lts ??= {};
-					data[name].support.lts.newest = versionSemver.version;
+					data[name].support.lts.newest = versionName;
 				}
 
 				data[name].support.phases = /** @type {Support['phases']} */ ({});
@@ -389,38 +407,37 @@ async function core(options) {
 				data[name].support.phases.dates.end = schedule[name]?.end ?? undefined;
 			}
 
-			data[name].support.phases.current =
-				determineCurrentReleasePhase(now, data[name].support.phases.dates) ??
-				{};
+			data[name].support.phases.current = isPastEnd
+				? 'end'
+				: (determineCurrentReleasePhase(now, data[name].support.phases.dates) ??
+					{});
 		}
 
 		// this is a slightly inefficient way to do this but it's also easy
 		//
 		// tl;dr we're just assigning this every single iteration and the last
 		// iteration will be the oldest version, since we're going from newest
-		// to oldest. lines without a support object (no start date in
-		// schedule.json) are skipped.
+		// to oldest. lines without a support object are skipped.
 		if (versions[version].lts && data[name].support) {
 			data[name].support.lts ??= {};
-			data[name].support.lts.oldest = versionSemver.version;
+			data[name].support.lts.oldest = versionName;
 		}
 
 		// ## define the lts object in each specific version
-		data[name].releases[`v${versionSemver.version}`].lts =
+		data[name].releases[versionName].lts =
 			/** @type {{ isLts: boolean }} */ ({});
 
-		data[name].releases[`v${versionSemver.version}`].lts.isLts =
-			!!versions[version].lts;
+		data[name].releases[versionName].lts.isLts = !!versions[version].lts;
 
 		// # Alpha
 		// ## define the alpha object in each specific version
 		//
 		// Alpha releases are the pre-releases a release line gets before its
 		// first Current release, versioned as `vN.0.0-alpha.X.Y.Z`
-		data[name].releases[`v${versionSemver.version}`].alpha =
+		data[name].releases[versionName].alpha =
 			/** @type {{ isAlpha: boolean }} */ ({});
 
-		data[name].releases[`v${versionSemver.version}`].alpha.isAlpha =
+		data[name].releases[versionName].alpha.isAlpha =
 			versionSemver.prerelease[0] === 'alpha';
 
 		// # Security
@@ -434,25 +451,25 @@ async function core(options) {
 		// the newest security release, which can be populated on the first run
 		if (!data[name].security.newest) {
 			if (versions[version].security === true) {
-				data[name].security.newest = versionSemver.version;
+				data[name].security.newest = versionName;
 			}
 		}
 
 		// same inefficient hack as we do in the LTS 'oldest' logic. inefficient but gets the job done.
 		if (versions[version].security === true) {
-			data[name].security.oldest = versionSemver.version;
+			data[name].security.oldest = versionName;
 		}
 
 		// throw the current loop's iteration into the security.all array if it's a security release
 		if (versions[version].security === true) {
-			data[name].security.all.push(versionSemver.version);
+			data[name].security.all.push(versionName);
 		}
 
 		// ## define the security object in each specific version
-		data[name].releases[`v${versionSemver.version}`].security =
+		data[name].releases[versionName].security =
 			/** @type {{ isSecurity: boolean }} */ ({});
 
-		data[name].releases[`v${versionSemver.version}`].security.isSecurity =
+		data[name].releases[versionName].security.isSecurity =
 			versions[version].security ?? false;
 	}
 

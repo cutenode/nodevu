@@ -13,8 +13,8 @@ const { describe, it } = require('node:test');
 function check(data) {
 	// security checks
 	assert.deepStrictEqual(data.v12.all.length, 15);
-	assert.deepStrictEqual(data.v12.newest, '12.22.11');
-	assert.deepStrictEqual(data.v12.oldest, '12.8.1');
+	assert.deepStrictEqual(data.v12.newest, 'v12.22.11');
+	assert.deepStrictEqual(data.v12.oldest, 'v12.8.1');
 }
 
 describe('test some known data in security.json export, being called from the default require', async () => {
