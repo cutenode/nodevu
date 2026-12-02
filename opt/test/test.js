@@ -131,7 +131,40 @@ describe('opt', async () => {
 	});
 });
 
+describe('opt, given empty strings', async () => {
+	it('should use the default for each option set to an empty string', async () => {
+		await fc.assert(
+			fc.property(emptyOptions(), (input) => {
+				// Arrange
+				const defaults = opt();
+
+				// Act
+				const result = opt(/** @type {import('../index').Options} */ (input));
+
+				// Assert
+				strictEqual(result.fetch, defaults.fetch);
+				deepStrictEqual(result.urls, defaults.urls);
+				ok(DateTime.isDateTime(result.now));
+			}),
+		);
+	});
+});
+
 // Helpers
+
+// any subset of the options opt takes, each one set to an empty string
+function emptyOptions() {
+	const empty = fc.constant('');
+
+	return fc.record(
+		{
+			fetch: empty,
+			now: empty,
+			urls: fc.record({ index: empty, schedule: empty }, { requiredKeys: [] }),
+		},
+		{ requiredKeys: [] },
+	);
+}
 
 // any subset of the options opt takes, each one set to a usable value
 function options() {

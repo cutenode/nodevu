@@ -37,7 +37,7 @@ describe('check to make sure that changing sources works as expected', async () 
 			staticData.v17.releases['v17.0.0'].dependencies.v8,
 			'9.5.172.21',
 		);
-		deepStrictEqual(staticData.v14.support.lts.newest, '14.21.3');
+		deepStrictEqual(staticData.v14.support.lts.newest, 'v14.21.3');
 		deepStrictEqual(staticData.v9.support.phases.current, 'end');
 	});
 });

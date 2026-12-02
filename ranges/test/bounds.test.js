@@ -19,8 +19,8 @@ describe('generateRanges', () => {
 		// Assert
 		deepStrictEqual(data['lts/latest'], undefined);
 		ok(data['lts/active']);
-		deepStrictEqual(data['lts/active'].newestLts, '20.18.0');
-		deepStrictEqual(data['lts/active'].newestSecurity, '20.15.1');
+		deepStrictEqual(data['lts/active'].newestLts, 'v20.18.0');
+		deepStrictEqual(data['lts/active'].newestSecurity, 'v20.15.1');
 	});
 
 	it('should take the oldest bounds of "lts/active" from "lts/latest" when "lts/maintenance" is empty', async () => {
@@ -34,7 +34,7 @@ describe('generateRanges', () => {
 		// Assert
 		deepStrictEqual(data['lts/maintenance'], undefined);
 		ok(data['lts/active']);
-		deepStrictEqual(data['lts/active'].oldestLts, '4.2.0');
+		deepStrictEqual(data['lts/active'].oldestLts, 'v4.2.0');
 	});
 
 	it('should take the newest bounds of "lts/maintenance" from its newest line and the oldest from its oldest', async () => {
@@ -50,10 +50,10 @@ describe('generateRanges', () => {
 		deepStrictEqual(summarize(data['lts/maintenance']), {
 			newest: 'v20.18.0',
 			oldest: 'v18.12.0',
-			newestLts: '20.18.0',
-			oldestLts: '18.12.0',
-			newestSecurity: '20.15.1',
-			oldestSecurity: '18.5.0',
+			newestLts: 'v20.18.0',
+			oldestLts: 'v18.12.0',
+			newestSecurity: 'v20.15.1',
+			oldestSecurity: 'v18.5.0',
 		});
 	});
 
@@ -85,7 +85,7 @@ describe('generateRanges', () => {
 			'v98.1.0',
 		]);
 		deepStrictEqual(data['lts/maintenance'].newestSecurity, undefined);
-		deepStrictEqual(data['lts/maintenance'].oldestSecurity, '98.1.0');
+		deepStrictEqual(data['lts/maintenance'].oldestSecurity, 'v98.1.0');
 	});
 });
 

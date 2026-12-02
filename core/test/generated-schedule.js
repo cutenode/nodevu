@@ -34,33 +34,44 @@ describe('core on a generated schedule.json', async () => {
 				const data = await nodevu({ ...options, now });
 
 				// Assert
-				for (const line of lines) {
-					const support = data[line].support;
+				const hasBegun = (/** @type {string | undefined} */ date) => {
+					const start = DateTime.fromISO(date ?? '');
 
-					if (generated[line]?.start === undefined) {
+					return start.isValid && start <= DateTime.fromISO(now);
+				};
+
+				for (const [i, line] of lines.entries()) {
+					const support = data[line].support;
+					const isScheduled = generated[line]?.start !== undefined;
+
+					// a line without a start date has ended once it or a newer
+					// line has
+					const isPastEnd =
+						!isScheduled &&
+						lines.slice(i).some((newer) => hasBegun(generated[newer]?.end));
+
+					if (!isScheduled && !isPastEnd) {
 						assert.strictEqual(support, undefined, line);
 						continue;
 					}
 
 					assert.ok(support, line);
 
-					const begun = phases.filter((phase) => {
-						const start = DateTime.fromISO(support.phases.dates[phase] ?? '');
-
-						return start.isValid && start <= DateTime.fromISO(now);
-					});
+					const begun = phases.filter((phase) =>
+						hasBegun(support.phases.dates[phase]),
+					);
 
 					assert.deepStrictEqual(
 						support.phases.current,
-						begun.at(-1) ?? {},
-						`${line}: ${JSON.stringify(generated[line])} on ${now}`,
+						isPastEnd ? 'end' : (begun.at(-1) ?? {}),
+						`${line}: ${JSON.stringify(generated)} on ${now}`,
 					);
-					assert.strictEqual(support.codename, generated[line].codename);
+					assert.strictEqual(support.codename, generated[line]?.codename);
 
 					for (const phase of phases) {
 						assert.strictEqual(
 							support.phases.dates[phase],
-							generated[line][phase],
+							generated[line]?.[phase],
 							line,
 						);
 					}

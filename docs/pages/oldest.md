@@ -17,8 +17,8 @@ Pass it the name of a release line:
 ```js
 import { lts, security } from '@nodevu/oldest';
 
-await lts('v16'); //=> '16.13.0'
-await security('v16'); //=> '16.4.1'
+await lts('v16'); //=> 'v16.13.0'
+await security('v16'); //=> 'v16.4.1'
 ```
 
 Every function fetches fresh data through [`@nodevu/core`](core.md), and
@@ -34,7 +34,7 @@ ones.
   `undefined`.
 - `options` {Object} Passed to [`nodevu()`](core.md#nodevuoptions), to set a
   custom `fetch` or `now`.
-- Returns: {Promise<string|undefined>} Fulfills with the version, without its
+- Returns: {Promise<string|undefined>} Fulfills with the version, with its
   `v`.
 
 ## `lts(name[, options])`

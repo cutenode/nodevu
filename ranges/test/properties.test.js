@@ -2,13 +2,10 @@ const { deepStrictEqual, match, ok } = require('node:assert');
 const aliases = require('@nodevu/aliases');
 const fc = require('fast-check');
 const ranges = require('../index');
-const { at } = require('./fixtures');
+const { at, versionPattern } = require('./fixtures');
 const index = require('@nodevu/fixtures/data/index.json');
 const schedule = require('@nodevu/fixtures/data/schedule.json');
 const { describe, it } = require('node:test');
-
-// an LTS bound from @nodevu/core, a version without a `v`, like 20.9.0
-const ltsVersion = /^\d+\.\d+\.\d+$/;
 
 describe('generateRanges', () => {
 	it('should give the same ranges for any filter as it does for "all"', async () => {
@@ -104,8 +101,8 @@ describe('generateRanges', () => {
 				if (active) {
 					ok(active.newestLts);
 					ok(active.oldestLts);
-					match(active.newestLts, ltsVersion);
-					match(active.oldestLts, ltsVersion);
+					match(active.newestLts, versionPattern);
+					match(active.oldestLts, versionPattern);
 				}
 			}),
 		);

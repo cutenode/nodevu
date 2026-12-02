@@ -48,7 +48,7 @@ function beforeEachTemplate() {
 	// Node.js's built-in globalThis.fetch uses a bundled copy of undici separate from
 	// the npm package, so setGlobalDispatcher above doesn't affect it. Replacing it here
 	// ensures all fetch calls (including those that fall through to globalThis.fetch in
-	// optionsParser) go through the mock dispatcher.
+	// @nodevu/opt) go through the mock dispatcher.
 	// undici's types only take its own Request class, so they don't match the
 	// global fetch's type even though it works as one
 	globalThis.fetch = /** @type {typeof fetch} */ (

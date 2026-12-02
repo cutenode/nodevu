@@ -41,4 +41,4 @@ support.v20.codename; //=> 'Iron'
 ## `static.support`
 
 - Type: {Object} The [`support`](core.md#linesupport) object of each release
-  line. A line the release schedule doesn't list has none.
+  line. A line `@nodevu/core` gives no `support` has none.
