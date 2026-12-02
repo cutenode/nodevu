@@ -11,26 +11,7 @@
  */
 export = core;
 export type Fetch = import('@nodevu/fetchindex').Fetch;
-export type Options = {
-    /**
-     * The `fetch` implementation to request the
-     * data with. Defaults to `globalThis.fetch`.
-     */
-    fetch?: Fetch;
-    /**
-     * An ISO 8601 date to work
-     * out each release line's phase against. Defaults to now.
-     */
-    now?: string | import('luxon').DateTime;
-    /**
-     * The URLs to fetch the data from. Each defaults to
-     * the one nodejs.org or the nodejs/Release repo publishes.
-     */
-    urls?: {
-        index?: string;
-        schedule?: string;
-    };
-};
+export type Options = import('@nodevu/opt').Options;
 export type Phase = 'alpha' | 'start' | 'lts' | 'maintenance' | 'end';
 export type PhaseDates = {
     alpha?: string;
@@ -177,7 +158,7 @@ export type Data = Record<string, ReleaseLine>;
  * @typedef {import('@nodevu/fetchindex').Fetch} Fetch
  */
 /**
- * What `core` takes: where to fetch the data from, and the date to work out phases on.
+ * The options `core` takes, which `@nodevu/opt` defines: where to fetch the data from, and the date to work out phases on.
  *
  * @public
  * @example
@@ -188,15 +169,7 @@ export type Data = Record<string, ReleaseLine>;
  * });
  * ```
  *
- * @typedef {object} Options
- * @property {Fetch} [fetch] The `fetch` implementation to request the
- *   data with. Defaults to `globalThis.fetch`.
- * @property {string | import('luxon').DateTime} [now] An ISO 8601 date to work
- *   out each release line's phase against. Defaults to now.
- * @property {object} [urls] The URLs to fetch the data from. Each defaults to
- *   the one nodejs.org or the nodejs/Release repo publishes.
- * @property {string} [urls.index] The full URL of the release index.
- * @property {string} [urls.schedule] The full URL of the release schedule.
+ * @typedef {import('@nodevu/opt').Options} Options
  */
 /**
  * A stage of a release line's life, in the order a line goes through them.

@@ -12,9 +12,7 @@
 const { DateTime } = require('luxon');
 
 /**
- * The part of `fetch` `@nodevu/core` uses: a GET of a URL whose JSON it
- * reads. Any `fetch` with this shape fits, such as `globalThis.fetch` or
- * undici's. A copy of `@nodevu/fetchindex`'s, since opt doesn't depend on it.
+ * The part of `fetch` `@nodevu/core` uses, which `@nodevu/fetchindex` defines.
  *
  * @public
  * @example
@@ -24,12 +22,30 @@ const { DateTime } = require('luxon');
  * const options = opt({ fetch });
  * ```
  *
- * @typedef {(url: string) => Promise<{
- *   ok: boolean,
- *   status: number,
- *   statusText: string,
- *   json: () => Promise<unknown>,
- * }>} Fetch
+ * @typedef {import('@nodevu/fetchindex').Fetch} Fetch
+ */
+
+/**
+ * The options `@nodevu/core` takes: where to fetch the data from, and the date to work out phases on.
+ *
+ * @public
+ * @example
+ * ```js
+ * const options = opt({
+ *   now: '2025-10-30',
+ *   urls: { schedule: 'https://example.com/schedule.json' },
+ * });
+ * ```
+ *
+ * @typedef {object} Options
+ * @property {Fetch} [fetch] The `fetch` implementation to request the
+ *   data with. Defaults to `globalThis.fetch`.
+ * @property {string | DateTime} [now] An ISO 8601 date to work out each
+ *   release line's phase against. Defaults to now.
+ * @property {object} [urls] The URLs to fetch the data from. Each defaults to
+ *   the one nodejs.org or the nodejs/Release repo publishes.
+ * @property {string} [urls.index] The full URL of the release index.
+ * @property {string} [urls.schedule] The full URL of the release schedule.
  */
 
 /**
@@ -42,7 +58,7 @@ const { DateTime } = require('luxon');
  * options.urls.index; // 'https://nodejs.org/dist/index.json'
  * ```
  *
- * @typedef {object} Options
+ * @typedef {object} ParsedOptions
  * @property {Fetch} fetch The `fetch` implementation to request the data with.
  * @property {string | DateTime} now An ISO 8601 date, or a Luxon `DateTime`.
  * @property {{ index: string, schedule: string }} urls The full URLs of the
@@ -66,13 +82,12 @@ const { DateTime } = require('luxon');
  * options.urls.schedule; // 'https://raw.githubusercontent.com/nodejs/Release/master/schedule.json'
  * ```
  *
- * @param {{ fetch?: Fetch, now?: string | DateTime, urls?: { index?: string, schedule?: string } }} [inputOptions]
- *   The caller's options.
- * @returns {Options} The options, each one set.
+ * @param {Options} [inputOptions] The caller's options.
+ * @returns {ParsedOptions} The options, each one set.
  */
 function opt(inputOptions) {
 	// set up our defaults
-	/** @type {Options} */
+	/** @type {ParsedOptions} */
 	const result = {
 		fetch: globalThis.fetch,
 		now: DateTime.now(),

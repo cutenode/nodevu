@@ -158,6 +158,23 @@ describe('the workspace list', () => {
 		}
 	});
 
+	// an install of a published module would fail on a dependency that isn't
+	// on npm. devDependencies don't ship, so the fixtures can stay private
+	it('publishes every module a published module depends on', () => {
+		const [packages = []] = releaseLists();
+		const published = packages.filter((name) => !name.startsWith('!'));
+
+		for (const ws of published) {
+			for (const name of Object.keys(manifest(ws).dependencies ?? {})) {
+				const folder = folders.get(name);
+
+				if (folder === undefined) continue;
+
+				assert.ok(published.includes(folder), `${ws} depends on ${folder}`);
+			}
+		}
+	});
+
 	// CI only tests a module when its files or a module it loads changed
 	it('has a CI path filter for each tested module, covering what it loads', () => {
 		/** @type {{ jobs: { changes: { steps: { id?: string, with?: { filters: string } }[] } } }} */

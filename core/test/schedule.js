@@ -6,7 +6,7 @@ const {
 	setGlobalDispatcher,
 } = require('undici');
 const schedule = require('../util/prod/schedule');
-const optionsParser = require('../util/prod/optionsParser');
+const opt = require('@nodevu/opt');
 const { at } = require('@nodevu/fixtures');
 const scheduleSnapshot = require('@nodevu/fixtures/data/schedule.json');
 const now = require('@nodevu/fixtures/data/now.json');
@@ -63,21 +63,21 @@ describe('under normal conditions, schedule should work', async () => {
 	});
 });
 
-describe('schedule should work with optionsParser', async () => {
-	it('should work with the default output of optionsParser', async (t) => {
+describe('schedule should work with @nodevu/opt', async () => {
+	it('should work with the default output of @nodevu/opt', async (t) => {
 		const fetch = t.mock.method(globalThis, 'fetch', at(now).fetch);
 
-		const parsedOptions = optionsParser({});
+		const parsedOptions = opt({});
 		const data = await schedule(parsedOptions);
 
 		check(data);
 		deepStrictEqual(requested(fetch), [url]);
 	});
 
-	it('should work with a different fetch passed to optionsParser', async () => {
+	it('should work with a different fetch passed to @nodevu/opt', async () => {
 		intercept();
 
-		const parsedOptions = optionsParser({
+		const parsedOptions = opt({
 			fetch: undiciFetch,
 		});
 

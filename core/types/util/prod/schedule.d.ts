@@ -3,9 +3,10 @@
  *
  * @example
  * ```js
+ * const opt = require('@nodevu/opt');
  * const scheduleFetcher = require('./util/prod/schedule');
  *
- * const schedule = await scheduleFetcher(optionsParser());
+ * const schedule = await scheduleFetcher(opt());
  * ```
  */
 export = schedule;
@@ -23,7 +24,7 @@ export type Schedule = Record<string, {
  * @public
  * @example
  * ```js
- * const schedule = await scheduleFetcher(optionsParser());
+ * const schedule = await scheduleFetcher(opt());
  * schedule.v20;
  * // { start: '2023-04-18', lts: '2023-10-24', maintenance: '2024-10-22', end: '2026-04-30', codename: 'Iron' }
  * ```
