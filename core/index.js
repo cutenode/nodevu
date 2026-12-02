@@ -13,7 +13,7 @@
 const { DateTime } = require('luxon');
 const semver = require('semver');
 const parsefiles = require('@nodevu/parsefiles');
-const optionsParser = require('./util/prod/optionsParser');
+const opt = require('@nodevu/opt');
 const versionFetcher = require('@nodevu/fetchindex');
 const scheduleFetcher = require('./util/prod/schedule');
 
@@ -32,7 +32,7 @@ const scheduleFetcher = require('./util/prod/schedule');
  */
 
 /**
- * What `core` takes: where to fetch the data from, and the date to work out phases on.
+ * The options `core` takes, which `@nodevu/opt` defines: where to fetch the data from, and the date to work out phases on.
  *
  * @public
  * @example
@@ -43,15 +43,7 @@ const scheduleFetcher = require('./util/prod/schedule');
  * });
  * ```
  *
- * @typedef {object} Options
- * @property {Fetch} [fetch] The `fetch` implementation to request the
- *   data with. Defaults to `globalThis.fetch`.
- * @property {string | import('luxon').DateTime} [now] An ISO 8601 date to work
- *   out each release line's phase against. Defaults to now.
- * @property {object} [urls] The URLs to fetch the data from. Each defaults to
- *   the one nodejs.org or the nodejs/Release repo publishes.
- * @property {string} [urls.index] The full URL of the release index.
- * @property {string} [urls.schedule] The full URL of the release schedule.
+ * @typedef {import('@nodevu/opt').Options} Options
  */
 
 /**
@@ -229,7 +221,7 @@ const scheduleFetcher = require('./util/prod/schedule');
  */
 async function core(options) {
 	// parse our user's options and set up our fetch/DateTime implementations
-	const parsedOptions = optionsParser(options);
+	const parsedOptions = opt(options);
 
 	const now = DateTime.fromISO(String(parsedOptions.now));
 

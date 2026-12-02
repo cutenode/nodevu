@@ -38,11 +38,11 @@ jobs:
             fetchindex
             newest
             oldest
+            opt
             parsefiles
             ranges
             static
             !fixtures
-            !opt
             !translate
 
   # The release PR was merged: tag the squash commit, cut a GitHub release
@@ -72,11 +72,11 @@ jobs:
             fetchindex
             newest
             oldest
+            opt
             parsefiles
             ranges
             static
             !fixtures
-            !opt
             !translate
 
   # The chained dispatch from `release` lands here as a `workflow_dispatch`
@@ -110,11 +110,11 @@ jobs:
             fetchindex
             newest
             oldest
+            opt
             parsefiles
             ranges
             static
             !fixtures
-            !opt
             !translate
 
   # `publish` downloads the prebuilt tarball from the pack job's

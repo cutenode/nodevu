@@ -58,16 +58,16 @@ jobs:
               - 'package-lock.json'
               - '.github/workflows/ci.yml'
             aliases: [*shared, 'aliases/**']
-            core: [*shared, 'core/**', 'fetchindex/**', 'parsefiles/**', 'fixtures/**']
+            core: [*shared, 'core/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
             fetchindex: [*shared, 'fetchindex/**', 'fixtures/**']
             fixtures: [*shared, 'fixtures/**']
-            newest: [*shared, 'newest/**', 'core/**', 'fetchindex/**', 'parsefiles/**', 'fixtures/**']
-            oldest: [*shared, 'oldest/**', 'core/**', 'fetchindex/**', 'parsefiles/**', 'fixtures/**']
-            opt: [*shared, 'opt/**']
+            newest: [*shared, 'newest/**', 'core/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
+            oldest: [*shared, 'oldest/**', 'core/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
+            opt: [*shared, 'opt/**', 'fetchindex/**', 'fixtures/**']
             parsefiles: [*shared, 'parsefiles/**', 'fixtures/**']
-            ranges: [*shared, 'ranges/**', 'core/**', 'aliases/**', 'fetchindex/**', 'parsefiles/**', 'fixtures/**']
-            static: [*shared, 'static/**', 'core/**', 'fetchindex/**', 'parsefiles/**', 'fixtures/**']
-            translate: [*shared, 'translate/**', 'ranges/**', 'core/**', 'aliases/**', 'fetchindex/**', 'parsefiles/**', 'fixtures/**']
+            ranges: [*shared, 'ranges/**', 'core/**', 'aliases/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
+            static: [*shared, 'static/**', 'core/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
+            translate: [*shared, 'translate/**', 'ranges/**', 'core/**', 'aliases/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
             # the site shows core's version, which every release bumps
             docs: [*shared, 'docs/**', 'doc-kit.config.mjs', 'core/package.json', '.github/workflows/docs.yml']
             workflows: ['.github/**']
