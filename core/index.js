@@ -16,6 +16,7 @@ const parsefiles = require('@nodevu/parsefiles');
 const optionsParser = require('./util/prod/optionsParser');
 const versionFetcher = require('@nodevu/fetchindex');
 const scheduleFetcher = require('./util/prod/schedule');
+const filterVersions = require('./util/prod/filter');
 
 /**
  * The part of `fetch` core uses, which `@nodevu/fetchindex` defines.
@@ -52,6 +53,8 @@ const scheduleFetcher = require('./util/prod/schedule');
  *   the one nodejs.org or the nodejs/Release repo publishes.
  * @property {string} [urls.index] The full URL of the release index.
  * @property {string} [urls.schedule] The full URL of the release schedule.
+ * @property {readonly string[]} [versions] Only return these releases, such
+ *   as `['17.2.0', '16.12.0']`. Defaults to every release.
  */
 
 /**
@@ -211,8 +214,9 @@ const scheduleFetcher = require('./util/prod/schedule');
 
 /**
  * Fetches the Node.js release index and release schedule and merges them into
- * one object keyed by release line. Rejects when `now` isn't a date, or when
- * the index has a version semver can't read.
+ * one object keyed by release line. Rejects when `now` isn't a date, when
+ * the index has a version semver can't read, or when `versions` isn't an
+ * array or has a version the index doesn't.
  *
  * @public
  * @example
@@ -456,7 +460,11 @@ async function core(options) {
 			versions[version].security ?? false;
 	}
 
-	return data;
+	if (options?.versions === undefined) {
+		return data;
+	}
+
+	return filterVersions(data, options.versions);
 }
 
 /**

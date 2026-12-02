@@ -21,6 +21,9 @@ export async function check(): Promise<void> {
 	const major: number | undefined = data.v20?.releases['v20.0.0']?.semver.major;
 	// @ts-expect-error now is a date string
 	await core({ now: 2025 });
+	(await core({ versions: ['17.2.0', 'v16.12.0'] })) satisfies Data;
+	// @ts-expect-error versions is an array
+	await core({ versions: '17.2.0' });
 
 	const lts: string | undefined = await oldest.lts('v16');
 	const security: string | undefined = await newest.newest('v16', 'security');
