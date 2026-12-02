@@ -1,6 +1,7 @@
 const assert = require('node:assert');
 const { newest, lts, security } = require('../index');
 const { describe, it } = require('node:test');
+const nodevu = require('@nodevu/core');
 const fixtures = require('@nodevu/fixtures');
 
 // the day the snapshot was taken (see now.json), so every release in it is
@@ -12,26 +13,26 @@ describe('check v10', async () => {
 	describe('running newest', async () => {
 		it('should return the correct security version for v10', async () => {
 			const data = await newest('v10', 'security', at());
-			assert.equal(data, '10.24.1');
+			assert.equal(data, 'v10.24.1');
 		});
 
 		it('should return the correct lts version for v10', async () => {
 			const data = await newest('v10', 'lts', at());
-			assert.equal(data, '10.24.1');
+			assert.equal(data, 'v10.24.1');
 		});
 	});
 
 	describe('running security', async () => {
 		it('should return the correct security version for v10', async () => {
 			const data = await security('v10', at());
-			assert.equal(data, '10.24.1');
+			assert.equal(data, 'v10.24.1');
 		});
 	});
 
 	describe('running lts', async () => {
 		it('should return the correct lts version for v10', async () => {
 			const data = await lts('v10', at());
-			assert.equal(data, '10.24.1');
+			assert.equal(data, 'v10.24.1');
 		});
 	});
 });
@@ -44,12 +45,12 @@ describe('check v24 at different dates', async () => {
 	});
 
 	it('should return the correct lts version once v24 is LTS', async () => {
-		assert.strictEqual(await newest('v24', 'lts', at()), '24.11.0');
+		assert.strictEqual(await newest('v24', 'lts', at()), 'v24.11.0');
 	});
 
 	it('should return the newest security release out by now', async () => {
-		assert.strictEqual(await security('v24', at('2025-07-14')), '24.0.2');
-		assert.strictEqual(await security('v24', at()), '24.4.1');
+		assert.strictEqual(await security('v24', at('2025-07-14')), 'v24.0.2');
+		assert.strictEqual(await security('v24', at()), 'v24.4.1');
 	});
 });
 
@@ -70,5 +71,19 @@ describe('check missing data', async () => {
 
 	it('should return undefined for security on a release line without security releases', async () => {
 		assert.strictEqual(await security('v5', at()), undefined);
+	});
+});
+
+describe('check the v', async () => {
+	it('should start every version it finds with a v', async () => {
+		const lines = Object.keys(await nodevu(at()));
+
+		for (const line of lines) {
+			const found = [await lts(line, at()), await security(line, at())];
+
+			for (const version of found.filter((value) => value !== undefined)) {
+				assert.match(version, /^v\d/, line);
+			}
+		}
 	});
 });

@@ -34,13 +34,13 @@ function check(data) {
 
 	// support checks
 	assert.deepStrictEqual(data.v14.support?.codename, 'Fermium');
-	assert.deepStrictEqual(data.v12.support?.lts?.newest, '12.22.12');
+	assert.deepStrictEqual(data.v12.support?.lts?.newest, 'v12.22.12');
 	assert.deepStrictEqual(data.v9.support?.phases.current, 'end');
 	assert.deepStrictEqual(data.v8.support?.phases.current, 'end');
 	// security checks
 	assert.deepStrictEqual(data.v12.security.all.length, 15);
-	assert.deepStrictEqual(data.v12.security.newest, '12.22.11');
-	assert.deepStrictEqual(data.v12.security.oldest, '12.8.1');
+	assert.deepStrictEqual(data.v12.security.newest, 'v12.22.11');
+	assert.deepStrictEqual(data.v12.security.oldest, 'v12.8.1');
 }
 
 describe('test some known data in default.json export, being called from the module generically imported', async () => {

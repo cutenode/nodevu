@@ -21,13 +21,13 @@ function check(data) {
 	);
 	// support checks
 	assert.deepStrictEqual(data.v14.support.codename, 'Fermium');
-	assert.deepStrictEqual(data.v14.support.lts.newest, '14.21.3');
+	assert.deepStrictEqual(data.v14.support.lts.newest, 'v14.21.3');
 	assert.deepStrictEqual(data.v9.support.phases.current, 'end');
 	assert.deepStrictEqual(data.v8.support.phases.current, 'end');
 	// security checks
 	assert.deepStrictEqual(data.v12.security.all.length, 15);
-	assert.deepStrictEqual(data.v12.security.newest, '12.22.11');
-	assert.deepStrictEqual(data.v12.security.oldest, '12.8.1');
+	assert.deepStrictEqual(data.v12.security.newest, 'v12.22.11');
+	assert.deepStrictEqual(data.v12.security.oldest, 'v12.8.1');
 }
 
 const now = require('@nodevu/fixtures/data/now.json');

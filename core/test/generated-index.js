@@ -52,7 +52,7 @@ describe('core on a generated index.json', async () => {
 				for (const [line, { releases, security }] of Object.entries(data)) {
 					const flagged = Object.values(releases)
 						.filter((release) => release.security.isSecurity)
-						.map((release) => release.semver.raw);
+						.map((release) => `v${release.semver.raw}`);
 
 					assert.deepStrictEqual(
 						[...security.all].sort(),
@@ -92,7 +92,7 @@ describe('core on a generated index.json', async () => {
 
 					const lts = Object.values(releases)
 						.filter((release) => release.lts.isLts)
-						.map((release) => release.semver.raw)
+						.map((release) => `v${release.semver.raw}`)
 						.sort(semver.rcompare);
 
 					assert.deepStrictEqual(

@@ -13,7 +13,7 @@ const { describe, it } = require('node:test');
 function check(data) {
 	// support checks
 	assert.deepStrictEqual(data.v14.codename, 'Fermium');
-	assert.deepStrictEqual(data.v12.lts?.newest, '12.22.12');
+	assert.deepStrictEqual(data.v12.lts?.newest, 'v12.22.12');
 	assert.deepStrictEqual(data.v9.phases.current, 'end');
 	assert.deepStrictEqual(data.v8.phases.current, 'end');
 }

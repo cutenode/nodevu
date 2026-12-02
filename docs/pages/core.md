@@ -71,7 +71,7 @@ version twice, the first entry wins.
     lines that have one.
   - `lts` {Object} Only present when the schedule has an LTS date for the
     line, or the index flags one of its releases as LTS.
-    - `newest` {string} The newest LTS release, such as `'20.18.0'`. Usually
+    - `newest` {string} The newest LTS release, such as `'v20.18.0'`. Usually
       the newest release in the line.
     - `oldest` {string} The first release flagged as LTS.
   - `phases` {Object}
@@ -90,7 +90,7 @@ version twice, the first entry wins.
 
 - Type: {Object}
   - `all` {string[]} Every security release in the line, newest first, such
-    as `['17.7.2', '17.3.1']`.
+    as `['v17.7.2', 'v17.3.1']`.
   - `newest` {string} The newest security release. Not present when the line
     has none.
   - `oldest` {string} The oldest security release. Not present when the line

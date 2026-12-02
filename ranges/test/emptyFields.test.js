@@ -29,8 +29,8 @@ describe('fields without a value should be undefined, not "undefined"', async ()
 
 		deepStrictEqual(data['lts/latest'].oldestSecurity, undefined);
 		deepStrictEqual(data['lts/latest'].newestSecurity, undefined);
-		deepStrictEqual(data['lts/latest'].oldestLts, '4.2.0');
-		deepStrictEqual(data['lts/latest'].newestLts, '4.4.5');
+		deepStrictEqual(data['lts/latest'].oldestLts, 'v4.2.0');
+		deepStrictEqual(data['lts/latest'].newestLts, 'v4.4.5');
 		deepStrictEqual(data['lts/active'].newestSecurity, undefined);
 	});
 
@@ -96,19 +96,19 @@ describe('fields without a value should be undefined, not "undefined"', async ()
 
 		deepStrictEqual(data['lts/latest'], {
 			versions: ['v99.0.0'],
-			oldestLts: '99.0.0',
+			oldestLts: 'v99.0.0',
 			newest: 'v99.0.0',
 			oldest: 'v99.0.0',
 		});
 		deepStrictEqual(data['lts/maintenance'], {
 			versions: ['v98.0.0'],
-			oldestLts: '98.0.0',
+			oldestLts: 'v98.0.0',
 			newest: 'v98.0.0',
 			oldest: 'v98.0.0',
 		});
 		deepStrictEqual(data['lts/active'], {
 			versions: ['v99.0.0', 'v98.0.0'],
-			oldestLts: '98.0.0',
+			oldestLts: 'v98.0.0',
 			newest: 'v99.0.0',
 			oldest: 'v98.0.0',
 		});
