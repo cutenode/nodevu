@@ -53,7 +53,7 @@ request, use [`@nodevu/static`](static.md).
 ## Release lines
 
 Each release line in the result has `releases` and `security`, and `support`
-when the release schedule lists the line.
+when the release schedule lists the line or the line has ended.
 
 ### `line.releases`
 
@@ -66,7 +66,9 @@ version twice, the first entry wins.
 ### `line.support`
 
 - Type: {Object} Only present when the release schedule has a start date for
-  the line.
+  the line, or when it doesn't and the line or a newer one has ended. The
+  schedule starts at `v0.8` and leaves out the odd `0.x` lines, so those lines,
+  like `v0.7`, are in the `'end'` phase, with no phase dates.
   - `codename` {string} The LTS codename, such as `'Iron'`. Only present on
     lines that have one.
   - `lts` {Object} Only present when the schedule has an LTS date for the

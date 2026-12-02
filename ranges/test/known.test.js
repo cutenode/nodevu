@@ -17,7 +17,8 @@ describe('check some values we know should exist', async () => {
 		assert.ok(data.all);
 		assert.ok(data.eol);
 		assert.deepStrictEqual(data.all.versions.includes('v14.21.0'), true); // an LTS release we know happened
-		assert.deepStrictEqual(data.eol.versions.includes('v0.8.0'), true); // oldest included data in the array - this should be fixed since it's clearly not the oldest in the dataset.
+		assert.deepStrictEqual(data.eol.versions.includes('v0.8.0'), true); // the oldest line schedule.json lists
+		assert.deepStrictEqual(data.eol.versions.includes('v0.1.14'), true); // the oldest release in the index, from a line schedule.json doesn't list
 	});
 
 	// pins every range's values on the fixture date, so a release line that
@@ -71,7 +72,7 @@ describe('check some values we know should exist', async () => {
 			},
 			eol: {
 				newest: 'v23.11.1',
-				oldest: 'v0.8.0',
+				oldest: 'v0.1.14',
 			},
 		});
 	});

@@ -192,7 +192,9 @@ const scheduleFetcher = require('./util/prod/schedule');
  * @property {Record<string, Release>} releases Every release in the line,
  *   newest first, keyed by version, such as `v17.6.0`.
  * @property {Support} [support] Only present when the release schedule has a
- *   start date for the line.
+ *   start date for the line, or when it doesn't and the line or a newer one
+ *   has ended, like `v0.7`. Those lines are in the `'end'` phase, with no
+ *   phase dates.
  * @property {Security} security The line's security releases.
  */
 
@@ -243,6 +245,21 @@ async function core(options) {
 	// collect and configure our data sources
 	const versions = await versionFetcher(parsedOptions);
 	const schedule = await scheduleFetcher(parsedOptions);
+
+	// schedule.json starts at v0.8 and leaves out the odd 0.x lines. none of
+	// those outlived a newer line, so a line it has no start date for has
+	// ended once it or a newer line has
+	const newestEnded = Object.keys(schedule)
+		.filter((line) =>
+			isInPast(
+				DateTime.fromISO(schedule[line].end ?? '')
+					.diff(now)
+					.toMillis(),
+			),
+		)
+		.map((line) => semver.coerce(line))
+		.filter((line) => line !== null)
+		.sort(semver.rcompare)[0];
 
 	// instantiate our data object, to be expanded upon
 	/** @type {Data} */
@@ -359,8 +376,19 @@ async function core(options) {
 
 		// # LTS
 		// ## define the release-line specific support object
-		if (schedule[name]?.start !== undefined) {
-			// hack-y way to skip this logic on releases that don't have a listed start
+		const isScheduled = schedule[name]?.start !== undefined;
+
+		const isPastEnd =
+			!isScheduled &&
+			newestEnded !== undefined &&
+			// the name is always a version semver can coerce, like `v0.7` or `v20`
+			semver.lte(
+				/** @type {semver.SemVer} */ (semver.coerce(name)),
+				newestEnded,
+			);
+
+		// a line that's neither in the schedule nor past its end gets no support
+		if (isScheduled || isPastEnd) {
 			if (!data[name].support) {
 				// check to see if we've already written it. if we have, we don't need to waste time on it.
 				data[name].support = /** @type {Support} */ ({});
@@ -389,17 +417,17 @@ async function core(options) {
 				data[name].support.phases.dates.end = schedule[name]?.end ?? undefined;
 			}
 
-			data[name].support.phases.current =
-				determineCurrentReleasePhase(now, data[name].support.phases.dates) ??
-				{};
+			data[name].support.phases.current = isPastEnd
+				? 'end'
+				: (determineCurrentReleasePhase(now, data[name].support.phases.dates) ??
+					{});
 		}
 
 		// this is a slightly inefficient way to do this but it's also easy
 		//
 		// tl;dr we're just assigning this every single iteration and the last
 		// iteration will be the oldest version, since we're going from newest
-		// to oldest. lines without a support object (no start date in
-		// schedule.json) are skipped.
+		// to oldest. lines without a support object are skipped.
 		if (versions[version].lts && data[name].support) {
 			data[name].support.lts ??= {};
 			data[name].support.lts.oldest = versionSemver.version;
