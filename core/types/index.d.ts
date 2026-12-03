@@ -160,7 +160,7 @@ export type Data = Record<string, ReleaseLine>;
  * @typedef {import('@nodevu/fetchindex').Fetch} Fetch
  */
 /**
- * The options `core` takes, which `@nodevu/opt` defines: where to fetch the data from, and the date to work out phases on.
+ * The options `core` takes, which `@nodevu/opt` defines.
  *
  * @public
  * @example
@@ -324,8 +324,9 @@ export type Data = Record<string, ReleaseLine>;
  */
 /**
  * Fetches the Node.js release index and release schedule and merges them into
- * one object keyed by release line. Rejects when `now` isn't a date, or when
- * the index has a version semver can't read.
+ * one object keyed by release line. Rejects when `now` isn't a date, when
+ * the index has a version semver can't read, or when `versions` isn't an
+ * array or has a version the index doesn't.
  *
  * @public
  * @example

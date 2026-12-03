@@ -39,16 +39,40 @@ data.v20.support.codename; //=> 'Iron'
       **Default:** `'https://nodejs.org/dist/index.json'`.
     - `schedule` {string} The full URL of the release schedule.
       **Default:** `'https://raw.githubusercontent.com/nodejs/Release/master/schedule.json'`.
+  - `versions` {string[]} Only return these releases, with or without their
+    `v`, such as `['17.2.0', '16.12.0']`. See [Picking releases](#picking-releases).
+    **Default:** every release.
 - Returns: {Promise<Object>} Fulfills with an object that has a key per
   release line, newest first, such as `v22`, or `v0.10` for the `0.x` lines. Each value is
   described in [Release lines](#release-lines).
 
-It rejects when `now` isn't an ISO 8601 date or `DateTime`, or when the index
-has a version semver can't read.
+It rejects when `now` isn't an ISO 8601 date or `DateTime`, when the index
+has a version semver can't read, or when `versions` isn't an array or has a
+version the index doesn't.
 
 This is the module's only export. The result is large: every release Node.js
 has published, with its dependencies and files. To read it without a network
 request, use [`@nodevu/static`](static.md).
+
+## Picking releases
+
+Pass `versions` to get the same structure with only those releases in it:
+
+```js
+import nodevu from '@nodevu/core';
+
+const data = await nodevu({ versions: ['17.2.0', '16.12.0'] });
+
+Object.keys(data); //=> ['v17', 'v16']
+Object.keys(data.v16.releases); //=> ['v16.12.0']
+data.v16.support.codename; //=> 'Gallium'
+```
+
+Release lines and releases stay in core's order, newest first, whatever order
+`versions` is in, and a version passed twice is there once. A line with none
+of the versions is left out, so an empty array gives an empty object. The
+lines that stay keep their whole `support` and `security`, since those
+describe the line rather than the releases picked.
 
 ## Release lines
 

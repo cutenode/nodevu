@@ -30,6 +30,12 @@ export type Options = {
         index?: string;
         schedule?: string;
     };
+    /**
+     * Only return these releases, such
+     * as `['17.2.0', '16.12.0']`. Defaults to every release. `opt` leaves it
+     * out of what it returns, since only `@nodevu/core` reads it.
+     */
+    versions?: readonly string[];
 };
 export type ParsedOptions = {
     /**
@@ -63,7 +69,7 @@ export type ParsedOptions = {
  * @typedef {import('@nodevu/fetchindex').Fetch} Fetch
  */
 /**
- * The options `@nodevu/core` takes: where to fetch the data from, and the date to work out phases on.
+ * The options `@nodevu/core` takes: where to fetch the data, the date to work out phases on, and which releases to keep.
  *
  * @public
  * @example
@@ -83,6 +89,9 @@ export type ParsedOptions = {
  *   the one nodejs.org or the nodejs/Release repo publishes.
  * @property {string} [urls.index] The full URL of the release index.
  * @property {string} [urls.schedule] The full URL of the release schedule.
+ * @property {readonly string[]} [versions] Only return these releases, such
+ *   as `['17.2.0', '16.12.0']`. Defaults to every release. `opt` leaves it
+ *   out of what it returns, since only `@nodevu/core` reads it.
  */
 /**
  * The options `@nodevu/core` takes, with every one set.

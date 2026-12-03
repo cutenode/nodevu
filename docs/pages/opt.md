@@ -35,4 +35,6 @@ const options = opt({
       **Default:** `'https://nodejs.org/dist/index.json'`.
     - `schedule` {string} The full URL of the release schedule.
       **Default:** `'https://raw.githubusercontent.com/nodejs/Release/master/schedule.json'`.
-- Returns: {Object} The same shape, with every field set.
+  - `versions` {string[]} The releases [`@nodevu/core`](core.md#picking-releases)
+    returns. Only core reads it, so `opt` leaves it out.
+- Returns: {Object} The same shape without `versions`, with every field set.
