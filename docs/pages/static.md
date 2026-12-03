@@ -15,12 +15,23 @@ and a release publishes it, so it can lag behind Node.js releases. Use
 npm install @nodevu/static
 ```
 
-Each export is a plain object, keyed by release line like core's result:
+The data exports are plain objects, keyed by release line like core's
+result:
 
 ```js
 const { default: data, support } = require('@nodevu/static');
 
 support.v20.codename; //=> 'Iron'
+```
+
+[`lineName()`](#staticlinenamename) turns any way of writing a release line
+into the name those objects use:
+
+```js
+const { lineName, support } = require('@nodevu/static');
+
+lineName('gallium'); //=> 'v16'
+support[lineName('16,0')].codename; //=> 'Gallium'
 ```
 
 ## `static.default`
@@ -42,3 +53,23 @@ support.v20.codename; //=> 'Iron'
 
 - Type: {Object} The [`support`](core.md#linesupport) object of each release
   line. A line `@nodevu/core` gives no `support` has none.
+
+## `static.lineName(name)`
+
+- `name` {string} A release line, written any of these ways:
+  - a version or the start of one, with or without its `v`, such as `'16'`,
+    `'v16.0.0'` or `'0.10.48'`. A full version can have a pre-release or
+    build, like `process.version` on a nightly build.
+  - the same with commas for dots, such as `'16,0'` or `'v16,0'`.
+  - an LTS codename in any case, such as `'gallium'` or `'Gallium'`, alone or
+    as `'lts/gallium'`.
+- Returns: {string} The release line's name, such as `'v16'`, or `'v0.10'`
+  for the `0.x` lines, which are named by their minor.
+
+Codenames come from [`static.support`](#staticsupport), so a codename newer
+than the data isn't known yet. A numbered line isn't checked: `'999'` is
+`'v999'`. Surrounding whitespace is ignored.
+
+Throws an {Error} for anything else, including a bare `'0'`, ranges like
+`'16.x'` or `'>=16'`, and aliases like `'lts/latest'`, which
+[`@nodevu/ranges`](ranges.md) works out.

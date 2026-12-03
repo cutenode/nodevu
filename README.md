@@ -6,7 +6,7 @@ nodevu is composed of a set of modules, each supporting Node.js 24 and later:
 
 - Foundational Modules
   - [core](./core/): this is the core, online-only module. It calls out to sources that have version information about Node.js and does the heavy lifting of coercion, merging, and reasoning about that data into a format that is easily accessible and (hopefully!) extremely useful. It transparently provides data from the sources it fetches from, but also adds additional useful context that it figures out based on time, context, and other signals.
-  - [static](./static/): this is the offline-only version of nodevu. It's simply an interface to both the full context of [core](./core/), in addition to a few subsets of the data core provides. It is automatically updated when there's new information available, though there aren't guarantees on when that will be available. This is mostly useful if you're not particularly picky about when your version information is available.
+  - [static](./static/): this is the offline-only version of nodevu. It's simply an interface to both the full context of [core](./core/), in addition to a few subsets of the data core provides. It is automatically updated when there's new information available, though there aren't guarantees on when that will be available. This is mostly useful if you're not particularly picky about when your version information is available. It also turns any way of writing a release line (`16,0`, `v16.0.0`, `gallium`) into its name (`v16`).
 - Additional Utilities
   - [oldest](./oldest/): this is a utility for finding the oldest LTS or Security release in a Node.js release line.
   - [newest](./newest/): this is a utility for finding the newest LTS or Security release in a Node.js release line.

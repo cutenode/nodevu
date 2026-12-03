@@ -26,7 +26,8 @@ console.log(data.v20.support.lts.newest);
   information Node.js publishes and merges it into one object, adding what it
   can work out from dates and release flags.
 - [`@nodevu/static`](static.md): the offline version of core. It ships core's
-  data, and a few subsets of it, as JSON that's updated on a schedule.
+  data, and a few subsets of it, as JSON that's updated on a schedule, and
+  names release lines however they're written.
 
 ## Utilities
 
