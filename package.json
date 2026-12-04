@@ -51,7 +51,7 @@
 		"@docov/cli": "0.2.2",
 		"@lavamoat/harden": "0.9.0",
 		"@oxlint/plugins": "1.94.0",
-		"@types/node": "26.6.6",
+		"@types/node": "26.6.11",
 		"@types/semver": "7.8.0",
 		"knip": "6.45.1",
 		"oxfmt": "0.79.0",
