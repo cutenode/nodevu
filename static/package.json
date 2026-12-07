@@ -1,6 +1,6 @@
 {
 	"name": "@nodevu/static",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "The Node.js release data @nodevu/core returns, shipped as JSON and refreshed on a schedule, with a function that names release lines.",
 	"main": "index.js",
 	"scripts": {

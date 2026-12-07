@@ -1,6 +1,6 @@
 {
 	"name": "@nodevu/oldest",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "Returns the oldest LTS or security release of a Node.js release line.",
 	"main": "index.js",
 	"files": [

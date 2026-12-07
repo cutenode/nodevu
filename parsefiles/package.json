@@ -1,6 +1,6 @@
 {
 	"name": "@nodevu/parsefiles",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "Returns the file names, platform and architecture behind a file identifier in the Node.js release index, such as linux-x64.",
 	"main": "index.js",
 	"scripts": {
