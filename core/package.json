@@ -1,7 +1,7 @@
 {
 	"name": "@nodevu/core",
 	"version": "2.0.0",
-	"description": "nodevu core API: comprehensive node.js version tooling",
+	"description": "Fetches the Node.js release index and release schedule and returns every release line with its phase, its LTS and security releases, and the files of each release.",
 	"main": "index.js",
 	"scripts": {
 		"lint": "oxlint && oxfmt --check",
@@ -11,6 +11,10 @@
 	},
 	"author": "Tierney Cyren <hello@bnb.im> (https://bnb.im/)",
 	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/cutenode/nodevu/issues"
+	},
+	"homepage": "https://cutenode.io/nodevu/",
 	"files": [
 		"index.js",
 		"LICENSE",
@@ -33,8 +37,20 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/cutenode/nodevu.git"
+		"url": "git+https://github.com/cutenode/nodevu.git",
+		"directory": "core"
 	},
+	"keywords": [
+		"nodejs",
+		"node.js",
+		"versions",
+		"lts",
+		"release-schedule",
+		"semver",
+		"release-index",
+		"security-releases",
+		"release-lines"
+	],
 	"types": "types/index.d.ts",
 	"type": "commonjs",
 	"engines": {

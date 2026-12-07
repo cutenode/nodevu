@@ -1,22 +1,29 @@
 {
 	"name": "@nodevu/aliases",
 	"version": "2.0.0",
-	"description": "available aliases for sets of Node.js versions",
+	"description": "The names of the ranges of Node.js release lines that @nodevu/ranges returns, such as lts/active and eol.",
 	"main": "index.js",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/cutenode/nodevu.git"
+		"url": "git+https://github.com/cutenode/nodevu.git",
+		"directory": "aliases"
 	},
 	"keywords": [
+		"nodejs",
 		"node.js",
-		"version"
+		"versions",
+		"lts",
+		"release-schedule",
+		"semver",
+		"aliases",
+		"release-lines"
 	],
 	"author": "Tierney Cyren <hello@bnb.im> (https://bnb.im/)",
 	"license": "MIT",
 	"bugs": {
 		"url": "https://github.com/cutenode/nodevu/issues"
 	},
-	"homepage": "https://github.com/cutenode/nodevu#readme",
+	"homepage": "https://cutenode.io/nodevu/",
 	"scripts": {
 		"lint": "oxlint && oxfmt --check",
 		"lint:write": "oxlint --fix && oxfmt",

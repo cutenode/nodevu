@@ -1,7 +1,7 @@
 {
 	"name": "@nodevu/static",
 	"version": "2.0.0",
-	"description": "static outputs from @nodevu/core",
+	"description": "The Node.js release data @nodevu/core returns, shipped as JSON and refreshed on a schedule, with a function that names release lines.",
 	"main": "index.js",
 	"scripts": {
 		"build": "npm run build:default && npm run build:releases && npm run build:security && npm run build:support",
@@ -16,12 +16,19 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/cutenode/nodevu.git"
+		"url": "git+https://github.com/cutenode/nodevu.git",
+		"directory": "static"
 	},
 	"keywords": [
+		"nodejs",
 		"node.js",
-		"version",
-		"versions"
+		"versions",
+		"lts",
+		"release-schedule",
+		"semver",
+		"offline",
+		"json",
+		"release-lines"
 	],
 	"files": [
 		"/data",
@@ -34,7 +41,7 @@
 	"bugs": {
 		"url": "https://github.com/cutenode/nodevu/issues"
 	},
-	"homepage": "https://github.com/cutenode/nodevu#readme",
+	"homepage": "https://cutenode.io/nodevu/",
 	"devDependencies": {
 		"@nodevu/core": "^2.0.0",
 		"@nodevu/fixtures": "^0.0.0",

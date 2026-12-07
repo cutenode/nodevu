@@ -1,7 +1,7 @@
 {
 	"name": "@nodevu/newest",
 	"version": "2.0.0",
-	"description": "a module that returns the newest lts or security release of the release line passed.",
+	"description": "Returns the newest LTS or security release of a Node.js release line.",
 	"main": "index.js",
 	"files": [
 		"index.js",
@@ -16,18 +16,25 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/cutenode/nodevu.git"
+		"url": "git+https://github.com/cutenode/nodevu.git",
+		"directory": "newest"
 	},
 	"keywords": [
+		"nodejs",
 		"node.js",
-		"versions"
+		"versions",
+		"lts",
+		"release-schedule",
+		"semver",
+		"newest",
+		"security-releases"
 	],
 	"author": "Tierney Cyren <hello@bnb.im> (https://bnb.im/)",
 	"license": "MIT",
 	"bugs": {
 		"url": "https://github.com/cutenode/nodevu/issues"
 	},
-	"homepage": "https://github.com/cutenode/nodevu#readme",
+	"homepage": "https://cutenode.io/nodevu/",
 	"dependencies": {
 		"@nodevu/core": "^2.0.0"
 	},

@@ -1,7 +1,7 @@
 {
 	"name": "@nodevu/ranges",
 	"version": "2.0.0",
-	"description": "support node's unofficial alias namespace",
+	"description": "Returns ranges of Node.js versions, such as every active LTS release, with the newest and oldest release of each.",
 	"main": "index.js",
 	"files": [
 		"index.js",
@@ -16,14 +16,25 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/cutenode/nodevu.git"
+		"url": "git+https://github.com/cutenode/nodevu.git",
+		"directory": "ranges"
 	},
+	"keywords": [
+		"nodejs",
+		"node.js",
+		"versions",
+		"lts",
+		"release-schedule",
+		"semver",
+		"ranges",
+		"release-lines"
+	],
 	"author": "Tierney Cyren <hello@bnb.im> (https://bnb.im/)",
 	"license": "MIT",
 	"bugs": {
 		"url": "https://github.com/cutenode/nodevu/issues"
 	},
-	"homepage": "https://github.com/cutenode/nodevu#readme",
+	"homepage": "https://cutenode.io/nodevu/",
 	"dependencies": {
 		"@nodevu/aliases": "^2.0.0",
 		"@nodevu/core": "^2.0.0"
