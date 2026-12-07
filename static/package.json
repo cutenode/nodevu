@@ -7,7 +7,8 @@
 		".": {
 			"types": "./types/index.d.ts",
 			"default": "./index.js"
-		}
+		},
+		"./data/*": "./data/*"
 	},
 	"scripts": {
 		"build": "npm run build:default && npm run build:releases && npm run build:security && npm run build:support",

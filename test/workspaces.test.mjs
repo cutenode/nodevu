@@ -2,7 +2,9 @@
 // it name the modules again, so check each copy still matches it
 import assert from 'node:assert';
 import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 import { parse } from 'yaml';
 
@@ -20,6 +22,7 @@ function read(path) {
 /**
  * The parts of a package.json this test reads.
  * @typedef {object} Manifest
+ * @property {string} [name]
  * @property {string[]} [workspaces]
  * @property {{ url: string }} [repository]
  * @property {boolean} [private]
@@ -236,5 +239,41 @@ describe('the ranges the modules depend on each other with', () => {
 
 		assert.equal(devDependencies?.['@nodevu/core'], '^99.0.0');
 		assert.equal(peerDependencies?.['@nodevu/core'], '^99.0.0');
+	});
+});
+
+// `exports` keeps a module's internals private: only its entry, and static's
+// JSON files, can be imported by path
+describe('the exports of each published module', () => {
+	const require = createRequire(import.meta.url);
+
+	const [published = []] = releaseLists();
+
+	for (const ws of published.filter((name) => !name.startsWith('!'))) {
+		const { name = ws } = manifest(ws);
+
+		it(`${name} resolves its entry and hides its other files`, () => {
+			assert.equal(
+				require.resolve(name),
+				fileURLToPath(new URL(`../${ws}/index.js`, import.meta.url)),
+			);
+
+			assert.throws(() => require.resolve(`${name}/package.json`), {
+				code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+			});
+		});
+	}
+
+	it('keeps a path inside core private', () => {
+		assert.throws(() => require.resolve('@nodevu/core/util/prod/filter'), {
+			code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+		});
+	});
+
+	it("exports static's JSON files", () => {
+		assert.equal(
+			require.resolve('@nodevu/static/data/default.json'),
+			fileURLToPath(new URL('../static/data/default.json', import.meta.url)),
+		);
 	});
 });

@@ -22,4 +22,6 @@ lineName('gallium'); //=> 'v16'
 - `support`: the codename, LTS releases and phases of each line the schedule lists.
 - `lineName(name)`: the name a release line has in those objects, like `'v16'` or `'v0.10'`, from a version or the start of one (`'16'`, `'v16.0.0'`, `'16,0'`) or an LTS codename in any case (`'Gallium'`, `'lts/gallium'`). Throws on anything else.
 
+The JSON files behind the first four can also be loaded on their own, like `require('@nodevu/static/data/support.json')`.
+
 Types are in [`types/index.d.ts`](types/index.d.ts). The full API is at [nodevu.dev/static](https://nodevu.dev/static), and the rest of nodevu at [cutenode.io/nodevu](https://cutenode.io/nodevu/).
