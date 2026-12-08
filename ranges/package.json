@@ -42,8 +42,8 @@
 	},
 	"homepage": "https://cutenode.io/nodevu/",
 	"dependencies": {
-		"@nodevu/aliases": "^2.0.0",
-		"@nodevu/core": "^2.0.0"
+		"@nodevu/aliases": "^3.0.0",
+		"@nodevu/core": "^3.0.0"
 	},
 	"devDependencies": {
 		"@nodevu/fixtures": "^0.0.0",
