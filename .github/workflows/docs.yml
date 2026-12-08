@@ -31,12 +31,14 @@ jobs:
       - name: Build the docs
         run: npm run docs
       # PRs check relative links offline in CI's lint job. External links go
-      # stale on their own, so the weekly run checks them, on the built site too
+      # stale on their own, so the weekly run checks them, on the built site too.
+      # the site is served from the domain's root, so out/ is where the header's
+      # home link (/) points
       - name: Check external links
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --include-fragments --no-progress --exclude-path tools/oxlint/anti-slop . out
+          args: --include-fragments --no-progress --exclude-path tools/oxlint/anti-slop --root-dir ${{ github.workspace }}/out . out
           output: ${{ runner.temp }}/lychee.md
       - name: Upload the site
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
