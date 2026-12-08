@@ -3,6 +3,12 @@
 	"version": "2.0.0",
 	"description": "Fetches the Node.js release index and release schedule and returns every release line with its phase, its LTS and security releases, and the files of each release.",
 	"main": "index.js",
+	"exports": {
+		".": {
+			"types": "./types/index.d.ts",
+			"default": "./index.js"
+		}
+	},
 	"scripts": {
 		"lint": "oxlint && oxfmt --check",
 		"lint:write": "oxlint --fix && oxfmt",

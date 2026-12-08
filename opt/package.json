@@ -3,6 +3,12 @@
 	"version": "2.0.0",
 	"description": "Returns the options @nodevu/core takes, with a default filled in for each one left out.",
 	"main": "index.js",
+	"exports": {
+		".": {
+			"types": "./types/index.d.ts",
+			"default": "./index.js"
+		}
+	},
 	"files": [
 		"index.js",
 		"LICENSE",

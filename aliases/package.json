@@ -3,6 +3,12 @@
 	"version": "2.0.0",
 	"description": "The names of the ranges of Node.js release lines that @nodevu/ranges returns, such as lts/active and eol.",
 	"main": "index.js",
+	"exports": {
+		".": {
+			"types": "./types/index.d.ts",
+			"default": "./index.js"
+		}
+	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/cutenode/nodevu.git",

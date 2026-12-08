@@ -3,6 +3,12 @@
 	"version": "2.0.0",
 	"description": "Fetches the Node.js release index and returns every release, newest first.",
 	"main": "index.js",
+	"exports": {
+		".": {
+			"types": "./types/index.d.ts",
+			"default": "./index.js"
+		}
+	},
 	"files": [
 		"index.js",
 		"LICENSE",
