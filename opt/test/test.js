@@ -30,23 +30,29 @@ describe('the published package', () => {
 
 describe('the parseOptions module should return all correct defaults', async () => {
 	it('should return the default date', async () => {
-		const now = DateTime.now();
-		const defaultParsedOptions = opt();
-		ok(DateTime.isDateTime(defaultParsedOptions.now));
-		deepStrictEqual(defaultParsedOptions.now.day, now.day);
-		deepStrictEqual(defaultParsedOptions.now.hour, now.hour);
-		deepStrictEqual(defaultParsedOptions.now.minute, now.minute);
-		deepStrictEqual(defaultParsedOptions.now.month, now.month);
+		// between two readings of the clock, since a minute can turn over while opt() runs
+		const before = DateTime.now();
+		const { now } = opt();
+		const after = DateTime.now();
+		ok(DateTime.isDateTime(now));
+		const at = now.toMillis();
+		ok(
+			before.toMillis() <= at && at <= after.toMillis(),
+			`${now} isn't between ${before} and ${after}`,
+		);
 	});
 
 	it('should return the default date, when options is an empty object', async () => {
-		const now = DateTime.now();
-		const defaultParsedOptions = opt({});
-		ok(DateTime.isDateTime(defaultParsedOptions.now));
-		deepStrictEqual(defaultParsedOptions.now.day, now.day);
-		deepStrictEqual(defaultParsedOptions.now.hour, now.hour);
-		deepStrictEqual(defaultParsedOptions.now.minute, now.minute);
-		deepStrictEqual(defaultParsedOptions.now.month, now.month);
+		// between two readings of the clock, since a minute can turn over while opt() runs
+		const before = DateTime.now();
+		const { now } = opt({});
+		const after = DateTime.now();
+		ok(DateTime.isDateTime(now));
+		const at = now.toMillis();
+		ok(
+			before.toMillis() <= at && at <= after.toMillis(),
+			`${now} isn't between ${before} and ${after}`,
+		);
 	});
 
 	it('defaultParsedOptions.fetch should be globalThis.fetch when no options are passed', async () => {
