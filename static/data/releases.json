@@ -682,6 +682,179 @@
 		}
 	},
 	"v26": {
+		"v26.15.0": {
+			"semver": {
+				"raw": "26.15.0",
+				"major": 26,
+				"minor": 15,
+				"patch": 0,
+				"line": "v26"
+			},
+			"releaseDate": "2026-12-07",
+			"modules": {
+				"version": "147"
+			},
+			"dependencies": {
+				"npm": "11.21.3",
+				"v8": "14.6.202.34",
+				"uv": "1.52.1",
+				"zlib": "1.4",
+				"openssl": "3.5.10"
+			},
+			"files": {
+				"available": [
+					"aix-ppc64",
+					"headers",
+					"linux-arm64",
+					"linux-ppc64le",
+					"linux-s390x",
+					"linux-x64",
+					"linux-x64-musl",
+					"osx-arm64-tar",
+					"osx-x64-pkg",
+					"osx-x64-tar",
+					"src",
+					"win-arm64-7z",
+					"win-arm64-zip",
+					"win-x64-7z",
+					"win-x64-exe",
+					"win-x64-msi",
+					"win-x64-zip"
+				],
+				"links": {
+					"aix": [
+						{
+							"id": "aix-ppc64",
+							"files": [
+								"node-v26.15.0-aix-ppc64.tar.gz",
+								"node-v26.15.0-aix-ppc64.tar.xz"
+							],
+							"architecture": "power"
+						}
+					],
+					"headers": [
+						{
+							"id": "headers",
+							"files": [
+								"node-v26.15.0-headers.tar.gz",
+								"node-v26.15.0-headers.tar.xz"
+							]
+						}
+					],
+					"linux": [
+						{
+							"id": "linux-arm64",
+							"files": [
+								"node-v26.15.0-linux-arm64.tar.gz",
+								"node-v26.15.0-linux-arm64.tar.xz"
+							],
+							"architecture": "arm64"
+						},
+						{
+							"id": "linux-ppc64le",
+							"files": [
+								"node-v26.15.0-linux-ppc64le.tar.gz",
+								"node-v26.15.0-linux-ppc64le.tar.xz"
+							],
+							"architecture": "power"
+						},
+						{
+							"id": "linux-s390x",
+							"files": [
+								"node-v26.15.0-linux-s390x.tar.gz",
+								"node-v26.15.0-linux-s390x.tar.xz"
+							],
+							"architecture": "z"
+						},
+						{
+							"id": "linux-x64",
+							"files": [
+								"node-v26.15.0-linux-x64.tar.gz",
+								"node-v26.15.0-linux-x64.tar.xz"
+							],
+							"architecture": "x64"
+						},
+						{
+							"id": "linux-x64-musl",
+							"files": [
+								"node-v26.15.0-linux-x64-musl.tar.gz",
+								"node-v26.15.0-linux-x64-musl.tar.xz"
+							],
+							"architecture": "x64"
+						}
+					],
+					"macos": [
+						{
+							"id": "osx-arm64-tar",
+							"files": ["node-v26.15.0-darwin-arm64.tar.gz"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "osx-x64-pkg",
+							"files": ["node-v26.15.0.pkg"],
+							"architecture": "x64"
+						},
+						{
+							"id": "osx-x64-tar",
+							"files": ["node-v26.15.0-darwin-x64.tar.gz"],
+							"architecture": "x64"
+						}
+					],
+					"source": [
+						{
+							"id": "src",
+							"files": ["node-v26.15.0.tar.gz", "node-v26.15.0.tar.xz"]
+						}
+					],
+					"windows": [
+						{
+							"id": "win-arm64-7z",
+							"files": ["node-v26.15.0-win-arm64.7z"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "win-arm64-zip",
+							"files": ["node-v26.15.0-win-arm64.zip"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "win-x64-7z",
+							"files": ["node-v26.15.0-win-x64.7z"],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-exe",
+							"files": [
+								"win-x64/node.exe",
+								"win-x64/node.lib",
+								"win-x64/node_pdb.7z",
+								"win-x64/node_pdb.zip"
+							],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-msi",
+							"files": ["node-v26.15.0-x64.msi"],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-zip",
+							"files": ["node-v26.15.0-win-x64.zip"],
+							"architecture": "x64"
+						}
+					]
+				}
+			},
+			"lts": {
+				"isLts": true
+			},
+			"alpha": {
+				"isAlpha": false
+			},
+			"security": {
+				"isSecurity": true
+			}
+		},
 		"v26.14.0": {
 			"semver": {
 				"raw": "26.14.0",
@@ -6698,6 +6871,179 @@
 		}
 	},
 	"v24": {
+		"v24.24.0": {
+			"semver": {
+				"raw": "24.24.0",
+				"major": 24,
+				"minor": 24,
+				"patch": 0,
+				"line": "v24"
+			},
+			"releaseDate": "2026-12-07",
+			"modules": {
+				"version": "137"
+			},
+			"dependencies": {
+				"npm": "11.21.3",
+				"v8": "13.6.233.17",
+				"uv": "1.52.1",
+				"zlib": "1.4",
+				"openssl": "3.5.10"
+			},
+			"files": {
+				"available": [
+					"aix-ppc64",
+					"headers",
+					"linux-arm64",
+					"linux-ppc64le",
+					"linux-s390x",
+					"linux-x64",
+					"linux-x64-musl",
+					"osx-arm64-tar",
+					"osx-x64-pkg",
+					"osx-x64-tar",
+					"src",
+					"win-arm64-7z",
+					"win-arm64-zip",
+					"win-x64-7z",
+					"win-x64-exe",
+					"win-x64-msi",
+					"win-x64-zip"
+				],
+				"links": {
+					"aix": [
+						{
+							"id": "aix-ppc64",
+							"files": [
+								"node-v24.24.0-aix-ppc64.tar.gz",
+								"node-v24.24.0-aix-ppc64.tar.xz"
+							],
+							"architecture": "power"
+						}
+					],
+					"headers": [
+						{
+							"id": "headers",
+							"files": [
+								"node-v24.24.0-headers.tar.gz",
+								"node-v24.24.0-headers.tar.xz"
+							]
+						}
+					],
+					"linux": [
+						{
+							"id": "linux-arm64",
+							"files": [
+								"node-v24.24.0-linux-arm64.tar.gz",
+								"node-v24.24.0-linux-arm64.tar.xz"
+							],
+							"architecture": "arm64"
+						},
+						{
+							"id": "linux-ppc64le",
+							"files": [
+								"node-v24.24.0-linux-ppc64le.tar.gz",
+								"node-v24.24.0-linux-ppc64le.tar.xz"
+							],
+							"architecture": "power"
+						},
+						{
+							"id": "linux-s390x",
+							"files": [
+								"node-v24.24.0-linux-s390x.tar.gz",
+								"node-v24.24.0-linux-s390x.tar.xz"
+							],
+							"architecture": "z"
+						},
+						{
+							"id": "linux-x64",
+							"files": [
+								"node-v24.24.0-linux-x64.tar.gz",
+								"node-v24.24.0-linux-x64.tar.xz"
+							],
+							"architecture": "x64"
+						},
+						{
+							"id": "linux-x64-musl",
+							"files": [
+								"node-v24.24.0-linux-x64-musl.tar.gz",
+								"node-v24.24.0-linux-x64-musl.tar.xz"
+							],
+							"architecture": "x64"
+						}
+					],
+					"macos": [
+						{
+							"id": "osx-arm64-tar",
+							"files": ["node-v24.24.0-darwin-arm64.tar.gz"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "osx-x64-pkg",
+							"files": ["node-v24.24.0.pkg"],
+							"architecture": "x64"
+						},
+						{
+							"id": "osx-x64-tar",
+							"files": ["node-v24.24.0-darwin-x64.tar.gz"],
+							"architecture": "x64"
+						}
+					],
+					"source": [
+						{
+							"id": "src",
+							"files": ["node-v24.24.0.tar.gz", "node-v24.24.0.tar.xz"]
+						}
+					],
+					"windows": [
+						{
+							"id": "win-arm64-7z",
+							"files": ["node-v24.24.0-win-arm64.7z"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "win-arm64-zip",
+							"files": ["node-v24.24.0-win-arm64.zip"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "win-x64-7z",
+							"files": ["node-v24.24.0-win-x64.7z"],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-exe",
+							"files": [
+								"win-x64/node.exe",
+								"win-x64/node.lib",
+								"win-x64/node_pdb.7z",
+								"win-x64/node_pdb.zip"
+							],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-msi",
+							"files": ["node-v24.24.0-x64.msi"],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-zip",
+							"files": ["node-v24.24.0-win-x64.zip"],
+							"architecture": "x64"
+						}
+					]
+				}
+			},
+			"lts": {
+				"isLts": true
+			},
+			"alpha": {
+				"isAlpha": false
+			},
+			"security": {
+				"isSecurity": true
+			}
+		},
 		"v24.23.0": {
 			"semver": {
 				"raw": "24.23.0",
@@ -14763,6 +15109,217 @@
 		}
 	},
 	"v22": {
+		"v22.24.0": {
+			"semver": {
+				"raw": "22.24.0",
+				"major": 22,
+				"minor": 24,
+				"patch": 0,
+				"line": "v22"
+			},
+			"releaseDate": "2026-12-07",
+			"modules": {
+				"version": "127"
+			},
+			"dependencies": {
+				"npm": "10.9.9",
+				"v8": "12.4.254.21",
+				"uv": "1.51.0",
+				"zlib": "1.4",
+				"openssl": "3.5.10"
+			},
+			"files": {
+				"available": [
+					"aix-ppc64",
+					"headers",
+					"linux-arm64",
+					"linux-armv7l",
+					"linux-ppc64le",
+					"linux-s390x",
+					"linux-x64",
+					"linux-x64-musl",
+					"osx-arm64-tar",
+					"osx-x64-pkg",
+					"osx-x64-tar",
+					"src",
+					"win-arm64-7z",
+					"win-arm64-zip",
+					"win-x64-7z",
+					"win-x64-exe",
+					"win-x64-msi",
+					"win-x64-zip",
+					"win-x86-7z",
+					"win-x86-exe",
+					"win-x86-msi",
+					"win-x86-zip"
+				],
+				"links": {
+					"aix": [
+						{
+							"id": "aix-ppc64",
+							"files": [
+								"node-v22.24.0-aix-ppc64.tar.gz",
+								"node-v22.24.0-aix-ppc64.tar.xz"
+							],
+							"architecture": "power"
+						}
+					],
+					"headers": [
+						{
+							"id": "headers",
+							"files": [
+								"node-v22.24.0-headers.tar.gz",
+								"node-v22.24.0-headers.tar.xz"
+							]
+						}
+					],
+					"linux": [
+						{
+							"id": "linux-arm64",
+							"files": [
+								"node-v22.24.0-linux-arm64.tar.gz",
+								"node-v22.24.0-linux-arm64.tar.xz"
+							],
+							"architecture": "arm64"
+						},
+						{
+							"id": "linux-armv7l",
+							"files": [
+								"node-v22.24.0-linux-armv7l.tar.gz",
+								"node-v22.24.0-linux-armv7l.tar.xz"
+							],
+							"architecture": "armv7l"
+						},
+						{
+							"id": "linux-ppc64le",
+							"files": [
+								"node-v22.24.0-linux-ppc64le.tar.gz",
+								"node-v22.24.0-linux-ppc64le.tar.xz"
+							],
+							"architecture": "power"
+						},
+						{
+							"id": "linux-s390x",
+							"files": [
+								"node-v22.24.0-linux-s390x.tar.gz",
+								"node-v22.24.0-linux-s390x.tar.xz"
+							],
+							"architecture": "z"
+						},
+						{
+							"id": "linux-x64",
+							"files": [
+								"node-v22.24.0-linux-x64.tar.gz",
+								"node-v22.24.0-linux-x64.tar.xz"
+							],
+							"architecture": "x64"
+						},
+						{
+							"id": "linux-x64-musl",
+							"files": [
+								"node-v22.24.0-linux-x64-musl.tar.gz",
+								"node-v22.24.0-linux-x64-musl.tar.xz"
+							],
+							"architecture": "x64"
+						}
+					],
+					"macos": [
+						{
+							"id": "osx-arm64-tar",
+							"files": ["node-v22.24.0-darwin-arm64.tar.gz"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "osx-x64-pkg",
+							"files": ["node-v22.24.0.pkg"],
+							"architecture": "x64"
+						},
+						{
+							"id": "osx-x64-tar",
+							"files": ["node-v22.24.0-darwin-x64.tar.gz"],
+							"architecture": "x64"
+						}
+					],
+					"source": [
+						{
+							"id": "src",
+							"files": ["node-v22.24.0.tar.gz", "node-v22.24.0.tar.xz"]
+						}
+					],
+					"windows": [
+						{
+							"id": "win-arm64-7z",
+							"files": ["node-v22.24.0-win-arm64.7z"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "win-arm64-zip",
+							"files": ["node-v22.24.0-win-arm64.zip"],
+							"architecture": "arm64"
+						},
+						{
+							"id": "win-x64-7z",
+							"files": ["node-v22.24.0-win-x64.7z"],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-exe",
+							"files": [
+								"win-x64/node.exe",
+								"win-x64/node.lib",
+								"win-x64/node_pdb.7z",
+								"win-x64/node_pdb.zip"
+							],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-msi",
+							"files": ["node-v22.24.0-x64.msi"],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x64-zip",
+							"files": ["node-v22.24.0-win-x64.zip"],
+							"architecture": "x64"
+						},
+						{
+							"id": "win-x86-7z",
+							"files": ["node-v22.24.0-win-x86.7z"],
+							"architecture": "x86"
+						},
+						{
+							"id": "win-x86-exe",
+							"files": [
+								"win-x86/node.exe",
+								"win-x86/node.lib",
+								"win-x86/node_pdb.7z",
+								"win-x86/node_pdb.zip"
+							],
+							"architecture": "x86"
+						},
+						{
+							"id": "win-x86-msi",
+							"files": ["node-v22.24.0-x86.msi"],
+							"architecture": "x86"
+						},
+						{
+							"id": "win-x86-zip",
+							"files": ["node-v22.24.0-win-x86.zip"],
+							"architecture": "x86"
+						}
+					]
+				}
+			},
+			"lts": {
+				"isLts": true
+			},
+			"alpha": {
+				"isAlpha": false
+			},
+			"security": {
+				"isSecurity": true
+			}
+		},
 		"v22.23.5": {
 			"semver": {
 				"raw": "22.23.5",
