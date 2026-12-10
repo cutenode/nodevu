@@ -1,6 +1,6 @@
 {
 	"name": "@nodevu/ranges",
-	"version": "2.0.0",
+	"version": "3.0.0",
 	"description": "Returns ranges of Node.js versions, such as every active LTS release, with the newest and oldest release of each.",
 	"main": "index.js",
 	"exports": {
@@ -42,8 +42,8 @@
 	},
 	"homepage": "https://cutenode.io/nodevu/",
 	"dependencies": {
-		"@nodevu/aliases": "^2.0.0",
-		"@nodevu/core": "^2.0.0"
+		"@nodevu/aliases": "^3.0.0",
+		"@nodevu/core": "^3.0.0"
 	},
 	"devDependencies": {
 		"@nodevu/fixtures": "^0.0.0",

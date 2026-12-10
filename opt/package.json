@@ -1,6 +1,6 @@
 {
 	"name": "@nodevu/opt",
-	"version": "2.0.0",
+	"version": "3.0.0",
 	"description": "Returns the options @nodevu/core takes, with a default filled in for each one left out.",
 	"main": "index.js",
 	"exports": {
@@ -47,7 +47,7 @@
 	},
 	"types": "types/index.d.ts",
 	"dependencies": {
-		"@nodevu/fetchindex": "^2.0.0",
+		"@nodevu/fetchindex": "^3.0.0",
 		"@types/luxon": "^3.7.6",
 		"luxon": "^3.5.0"
 	},

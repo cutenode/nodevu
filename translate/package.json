@@ -27,9 +27,9 @@
 		"coverage": "c8 node --test"
 	},
 	"devDependencies": {
-		"@nodevu/aliases": "^2.0.0",
+		"@nodevu/aliases": "^3.0.0",
 		"@nodevu/fixtures": "^0.0.0",
-		"@nodevu/ranges": "^2.0.0",
+		"@nodevu/ranges": "^3.0.0",
 		"c8": "^12.0.0",
 		"fast-check": "^4.10.2"
 	},
