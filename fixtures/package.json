@@ -16,7 +16,7 @@
 	"license": "MIT",
 	"private": true,
 	"dependencies": {
-		"undici": "^8.12.4"
+		"undici": "^8.14.1"
 	},
 	"devDependencies": {
 		"c8": "^12.0.0",
