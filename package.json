@@ -65,7 +65,14 @@
 	},
 	"overrides": {
 		"hast-util-raw": "9.1.0",
-		"@rolldown/binding-wasm32-wasi": "1.2.18"
+		"@rolldown/binding-wasm32-wasi": "1.2.18",
+		"@yarnpkg/core": {
+			"tar": "8.1.5"
+		},
+		"test-exclude": {
+			"glob": "14.0.9",
+			"minimatch": "11.0.12"
+		}
 	},
 	"devEngines": {
 		"packageManager": {
