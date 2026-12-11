@@ -49,8 +49,9 @@ jobs:
   # uppt bumps each module's version on the release branch but not the ranges
   # the modules depend on each other with. tools/release/ranges.mjs commits
   # them. The next push to main makes uppt rebuild the branch without that
-  # commit, and its push brings this job back. It leaves package-lock.json
-  # alone, since uppt won't rebuild a branch that changes other files.
+  # commit, and its push brings this job back. uppt won't rebuild a branch
+  # that changes files outside the modules it releases, so the commit leaves
+  # package-lock.json alone, and translate names its siblings with `*`.
   ranges:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/v')
     runs-on: ubuntu-latest
