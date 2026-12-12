@@ -240,6 +240,23 @@ describe('the ranges the modules depend on each other with', () => {
 		assert.equal(devDependencies?.['@nodevu/core'], '^99.0.0');
 		assert.equal(peerDependencies?.['@nodevu/core'], '^99.0.0');
 	});
+
+	// uppt won't rebuild a release branch that changes a module it doesn't
+	// release, so translate names its siblings with `*`
+	it('leave a `*` range alone', () => {
+		const aliases = manifests.get('aliases/package.json');
+
+		assert.ok(aliases);
+
+		const changed = lockstepRanges(
+			new Map(manifests).set('aliases/package.json', {
+				...aliases,
+				version: '99.0.0',
+			}),
+		);
+
+		assert.equal(changed.has('translate/package.json'), false);
+	});
 });
 
 // `exports` keeps a module's internals private: only its entry, and static's

@@ -54,7 +54,9 @@ const fields = [
 ];
 
 /**
- * Sets each range naming another module to `^` and that module's version, and returns the manifests that changed.
+ * Sets each range naming another module to `^` and its version, and returns the manifests that changed.
+ *
+ * A `*` range is left as it is, since it takes whatever the workspace has.
  *
  * @public
  * @example
@@ -89,7 +91,9 @@ export function lockstepRanges(manifests) {
 			for (const name of Object.keys(ranges)) {
 				const version = versions.get(name);
 
-				if (version !== undefined) ranges[name] = `^${version}`;
+				if (version !== undefined && ranges[name] !== '*') {
+					ranges[name] = `^${version}`;
+				}
 			}
 		}
 
