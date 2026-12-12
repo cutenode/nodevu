@@ -24,8 +24,8 @@
  * Object.keys(filtered.v16.releases); // ['v16.12.0']
  * ```
  *
- * @param {import('../../index').Data} data What core built from the index.
- * @param {readonly string[]} versions The versions to keep, with or without
+ * @param {import('../../index').Data} data - What core built from the index.
+ * @param {readonly string[]} versions - The versions to keep, with or without
  *   their `v`, such as `'17.2.0'` or `'v17.2.0'`.
  * @returns {import('../../index').Data} The release lines that have any of
  *   the versions, each holding only those releases.

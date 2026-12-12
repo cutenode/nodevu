@@ -122,7 +122,7 @@ export type ParsedOptions = {
  * options.urls.schedule; // 'https://raw.githubusercontent.com/nodejs/Release/master/schedule.json'
  * ```
  *
- * @param {Options} [inputOptions] The caller's options.
+ * @param {Options} [inputOptions] - The caller's options.
  * @returns {ParsedOptions} The options, each one set.
  */
 declare function opt(inputOptions?: Options): ParsedOptions;

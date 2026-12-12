@@ -12,9 +12,9 @@ const nodevu = require('@nodevu/core');
 /**
  * Finds the newest LTS or security release of a release line.
  *
- * @param {string} name The release line, such as `'v16'` or `'v0.10'`.
- * @param {'lts' | 'security'} type Which kind of release to find.
- * @param {import('@nodevu/core').Options} [options] Passed to `@nodevu/core`.
+ * @param {string} name - The release line, such as `'v16'` or `'v0.10'`.
+ * @param {'lts' | 'security'} type - Which kind of release to find.
+ * @param {import('@nodevu/core').Options} [options] - Passed to `@nodevu/core`.
  * @returns {Promise<string | undefined>} The version, with its `v`, or
  *   `undefined` when the line has no such release.
  * @public
@@ -44,8 +44,8 @@ async function newest(name, type, options) {
 /**
  * Finds the newest LTS release of a release line.
  *
- * @param {string} name The release line, such as `'v16'`.
- * @param {import('@nodevu/core').Options} [options] Passed to `@nodevu/core`.
+ * @param {string} name - The release line, such as `'v16'`.
+ * @param {import('@nodevu/core').Options} [options] - Passed to `@nodevu/core`.
  * @returns {Promise<string | undefined>} The version, with its `v`, or
  *   `undefined` when the line has no LTS release.
  * @public
@@ -64,8 +64,8 @@ async function lts(name, options) {
 /**
  * Finds the newest security release of a release line.
  *
- * @param {string} name The release line, such as `'v16'`.
- * @param {import('@nodevu/core').Options} [options] Passed to `@nodevu/core`.
+ * @param {string} name - The release line, such as `'v16'`.
+ * @param {import('@nodevu/core').Options} [options] - Passed to `@nodevu/core`.
  * @returns {Promise<string | undefined>} The version, with its `v`, or
  *   `undefined` when the line has no security release.
  * @public

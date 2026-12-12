@@ -13,8 +13,8 @@ const { resolve, sep } = require('node:path');
 /**
  * Writes `data` to `path` as JSON indented with two spaces.
  *
- * @param {string} path The file to write, relative to the working directory.
- * @param {unknown} data The value to write, which `JSON.stringify` takes.
+ * @param {string} path - The file to write, relative to the working directory.
+ * @param {unknown} data - The value to write, which `JSON.stringify` takes.
  * @returns {Promise<void>} Fulfills once the file is written.
  * @public
  * @example

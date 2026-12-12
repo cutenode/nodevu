@@ -85,7 +85,7 @@ const { DateTime } = require('luxon');
  * options.urls.schedule; // 'https://raw.githubusercontent.com/nodejs/Release/master/schedule.json'
  * ```
  *
- * @param {Options} [inputOptions] The caller's options.
+ * @param {Options} [inputOptions] - The caller's options.
  * @returns {ParsedOptions} The options, each one set.
  */
 function opt(inputOptions) {

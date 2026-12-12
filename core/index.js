@@ -219,7 +219,7 @@ const filterVersions = require('./util/prod/filter');
  * data.v22.support.phases.current; // 'maintenance'
  * ```
  *
- * @param {Options} [options] Where to fetch the data from, and the date to
+ * @param {Options} [options] - Where to fetch the data from, and the date to
  *   work out each release line's phase on.
  * @returns {Promise<Data>} Every release line, keyed by name.
  */
@@ -495,8 +495,8 @@ async function core(options) {
  * }); // 'maintenance'
  * ```
  *
- * @param {import('luxon').DateTime} now The date to compare the phase dates to.
- * @param {PhaseDates} [dates] The start date of each phase. A missing one
+ * @param {import('luxon').DateTime} now - The date to compare the phase dates to.
+ * @param {PhaseDates} [dates] - The start date of each phase. A missing one
  *   never counts as started.
  * @returns {Phase | undefined} The current phase, or `undefined` when none
  *   has started yet.
@@ -561,7 +561,7 @@ function determineCurrentReleasePhase(now, dates = {}) {
  * isInPast(NaN); // undefined, from an invalid date
  * ```
  *
- * @param {number} number The date minus now, in milliseconds.
+ * @param {number} number - The date minus now, in milliseconds.
  * @returns {boolean | undefined} `true` when the date is now or earlier,
  *   `false` when it's later, and `undefined` when `number` is `NaN`.
  */

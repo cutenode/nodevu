@@ -119,7 +119,7 @@ const versionPattern =
  * lineName('0.10.48'); // 'v0.10'
  * ```
  *
- * @param {string} name The release line, written any of those ways.
+ * @param {string} name - The release line, written any of those ways.
  * @returns {string} The release line's name.
  * @throws {Error} When `name` isn't a string written one of those ways.
  */
