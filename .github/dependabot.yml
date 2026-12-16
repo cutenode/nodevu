@@ -4,6 +4,11 @@ multi-ecosystem-groups:
   oxc:
     schedule:
       interval: daily
+    # here, since an entry in a multi-ecosystem group can't set its own
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
 
 updates:
   - package-ecosystem: npm
@@ -46,18 +51,13 @@ updates:
         group-by: dependency-name
         patterns: ['*']
 
-  # oxc's packages, daily and all in one PR. the cooldown matches .npmrc's min-release-age, which
-  # won't install a release younger than 3 days
+  # oxc's packages, daily and all in one PR, with the same week-long cooldown
   - package-ecosystem: npm
     directory: '/'
     multi-ecosystem-group: oxc
     patterns: ['oxc*', '@oxc-*/*', 'oxlint*', '@oxlint/*', 'oxfmt*']
     cooldown:
-      default-days: 3
-    commit-message:
-      prefix: fix
-      prefix-development: chore
-      include: scope
+      default-days: 7
 
   - package-ecosystem: github-actions
     directory: '/'
