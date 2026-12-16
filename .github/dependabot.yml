@@ -1,5 +1,10 @@
 version: 2
 
+multi-ecosystem-groups:
+  oxc:
+    schedule:
+      interval: daily
+
 updates:
   - package-ecosystem: npm
     directories:
@@ -20,6 +25,13 @@ updates:
     # skip releases younger than a week; security updates ignore this
     cooldown:
       default-days: 7
+    # the oxc entry below updates these
+    ignore:
+      - dependency-name: 'oxc*'
+      - dependency-name: '@oxc-*/*'
+      - dependency-name: 'oxlint*'
+      - dependency-name: '@oxlint/*'
+      - dependency-name: 'oxfmt*'
     commit-message:
       prefix: fix
       prefix-development: chore
@@ -33,6 +45,19 @@ updates:
       npm:
         group-by: dependency-name
         patterns: ['*']
+
+  # oxc's packages, daily and all in one PR. the cooldown matches .npmrc's min-release-age, which
+  # won't install a release younger than 3 days
+  - package-ecosystem: npm
+    directory: '/'
+    multi-ecosystem-group: oxc
+    patterns: ['oxc*', '@oxc-*/*', 'oxlint*', '@oxlint/*', 'oxfmt*']
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
 
   - package-ecosystem: github-actions
     directory: '/'
