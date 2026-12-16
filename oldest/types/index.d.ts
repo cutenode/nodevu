@@ -12,9 +12,9 @@ export { security };
 /**
  * Finds the oldest LTS or security release of a release line.
  *
- * @param {string} name The release line, such as `'v16'` or `'v0.10'`.
- * @param {'lts' | 'security'} type Which kind of release to find.
- * @param {import('@nodevu/core').Options} [options] Passed to `@nodevu/core`.
+ * @param {string} name - The release line, such as `'v16'` or `'v0.10'`.
+ * @param {'lts' | 'security'} type - Which kind of release to find.
+ * @param {import('@nodevu/core').Options} [options] - Passed to `@nodevu/core`.
  * @returns {Promise<string | undefined>} The version, with its `v`, or
  *   `undefined` when the line has no such release.
  * @public
@@ -30,8 +30,8 @@ declare function oldest(name: string, type: 'lts' | 'security', options?: import
 /**
  * Finds the oldest LTS release of a release line.
  *
- * @param {string} name The release line, such as `'v16'`.
- * @param {import('@nodevu/core').Options} [options] Passed to `@nodevu/core`.
+ * @param {string} name - The release line, such as `'v16'`.
+ * @param {import('@nodevu/core').Options} [options] - Passed to `@nodevu/core`.
  * @returns {Promise<string | undefined>} The version, with its `v`, or
  *   `undefined` when the line has no LTS release.
  * @public
@@ -47,8 +47,8 @@ declare function lts(name: string, options?: import('@nodevu/core').Options): Pr
 /**
  * Finds the oldest security release of a release line.
  *
- * @param {string} name The release line, such as `'v16'`.
- * @param {import('@nodevu/core').Options} [options] Passed to `@nodevu/core`.
+ * @param {string} name - The release line, such as `'v16'`.
+ * @param {import('@nodevu/core').Options} [options] - Passed to `@nodevu/core`.
  * @returns {Promise<string | undefined>} The version, with its `v`, or
  *   `undefined` when the line has no security release.
  * @public

@@ -71,7 +71,7 @@ const fields = [
  * changed.get('core/package.json')?.dependencies; // { '@nodevu/opt': '^2.0.0' }
  * ```
  *
- * @param {Map<string, Manifest>} manifests Every module's package.json, keyed by its path.
+ * @param {Map<string, Manifest>} manifests - Every module's package.json, keyed by its path.
  * @returns {Map<string, Manifest>} The manifests whose ranges changed, with the new ranges.
  */
 export function lockstepRanges(manifests) {
@@ -113,7 +113,7 @@ export function lockstepRanges(manifests) {
  * await commit(new Map([['core/package.json', '{}\n']]));
  * ```
  *
- * @param {Map<string, string>} files The new contents of each file, keyed by its path.
+ * @param {Map<string, string>} files - The new contents of each file, keyed by its path.
  * @returns {Promise<void>} Resolves once the commit is on the branch.
  * @throws {Error} When GitHub refuses the commit, such as when the branch moved since the run started.
  */

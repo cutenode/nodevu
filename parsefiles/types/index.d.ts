@@ -58,8 +58,8 @@ export type ParsedFile = {
  * // { id: 'win-x64-msi', files: ['node-v22.11.0-x64.msi'], type: 'windows', architecture: 'x64' }
  * ```
  *
- * @param {string} file An identifier, such as `'win-x64-msi'`.
- * @param {string} version The release's version, without its `v`.
+ * @param {string} file - An identifier, such as `'win-x64-msi'`.
+ * @param {string} version - The release's version, without its `v`.
  * @returns {ParsedFile} The file names the identifier stands for, and its
  *   platform and architecture.
  */

@@ -51,7 +51,7 @@ export type Schedule = Record<string, {
  * schedule.v22.codename; // 'Jod'
  * ```
  *
- * @param {{ fetch: import('../../index').Fetch, urls: { schedule: string } }} options
+ * @param {{ fetch: import('../../index').Fetch, urls: { schedule: string } }} options -
  *   The `fetch` implementation to use, and the full URL of the schedule.
  * @returns {Promise<Schedule>} The schedule, keyed by release line.
  */

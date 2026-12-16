@@ -21,9 +21,9 @@ const schedule = require('./data/schedule.json');
  * lines already has a security release, so no range or security field is
  * empty.
  *
- * @param {string} [now] The date to serve the data as of, such as
+ * @param {string} [now] - The date to serve the data as of, such as
  *   `'2025-09-01'`.
- * @param {{ index: { date: string }[], schedule: unknown }} [data] The
+ * @param {{ index: { date: string }[], schedule: unknown }} [data] - The
  *   index.json and schedule.json to serve. Defaults to the snapshots.
  * @returns {{ now: string, fetch: typeof fetch }} The `now` and `fetch`
  *   options.

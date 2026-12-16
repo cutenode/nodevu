@@ -337,7 +337,7 @@ export type Data = Record<string, ReleaseLine>;
  * data.v22.support.phases.current; // 'maintenance'
  * ```
  *
- * @param {Options} [options] Where to fetch the data from, and the date to
+ * @param {Options} [options] - Where to fetch the data from, and the date to
  *   work out each release line's phase on.
  * @returns {Promise<Data>} Every release line, keyed by name.
  */

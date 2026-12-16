@@ -17,7 +17,7 @@ const write = require('./write');
  * Downloads and parses `url`, rejecting on an error response, whose JSON body
  * would otherwise be saved as the snapshot.
  *
- * @param {string} url The JSON file to fetch.
+ * @param {string} url - The JSON file to fetch.
  * @returns {Promise<unknown>} The parsed body.
  * @example
  * ```js

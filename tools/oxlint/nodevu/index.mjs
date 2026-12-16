@@ -31,7 +31,7 @@ const packageDirs = new Map();
  * The folder of the package `path` is in: the nearest one holding a
  * package.json, which is a workspace or the repo root.
  *
- * @param {string} path An absolute path to a folder.
+ * @param {string} path - An absolute path to a folder.
  * @returns {string} The package's folder, or the filesystem root when no folder above has a package.json.
  * @example
  * ```js
@@ -59,7 +59,7 @@ function packageDir(path) {
  * The module path an argument holds, when it's written out in full. Literals
  * that aren't strings come back as strings that are never relative paths.
  *
- * @param {import('@oxlint/plugins').ESTree.Node | null | undefined} node The argument, if there is one.
+ * @param {import('@oxlint/plugins').ESTree.Node | null | undefined} node - The argument, if there is one.
  * @returns {string | null} The path, or `null` when it's built at runtime.
  * @example
  * ```js
@@ -83,7 +83,7 @@ function staticPath(node) {
 /**
  * Whether a call's `callee` is `require` or `require.resolve`, the calls that take a module path.
  *
- * @param {import('@oxlint/plugins').ESTree.Node} callee The function a call expression calls.
+ * @param {import('@oxlint/plugins').ESTree.Node} callee - The function a call expression calls.
  * @returns {boolean} `true` for `require` and `require.resolve`.
  * @example
  * ```js

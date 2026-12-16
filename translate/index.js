@@ -30,7 +30,7 @@ const translations = /** @type {const} */ ({
  * `@nodevu/ranges` takes.
  *
  * @template {keyof typeof translations} Term
- * @param {Term} legacyName The term, such as `'supported'`.
+ * @param {Term} legacyName - The term, such as `'supported'`.
  * @returns {Promise<Array<(typeof translations)[Term][number]>>} The aliases
  *   the term covers, newest first.
  * @public

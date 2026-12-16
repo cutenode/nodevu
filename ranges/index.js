@@ -102,9 +102,9 @@ const defaultRangesObject = {
 /**
  * Works out ranges of Node.js versions, named by `@nodevu/aliases`.
  *
- * @param {import('@nodevu/aliases').Alias | readonly import('@nodevu/aliases').Alias[]} [filter]
+ * @param {import('@nodevu/aliases').Alias | readonly import('@nodevu/aliases').Alias[]} [filter] -
  *   The ranges to work out. Defaults to `'all'`, every range.
- * @param {import('@nodevu/core').Options} [options] Passed to `@nodevu/core`.
+ * @param {import('@nodevu/core').Options} [options] - Passed to `@nodevu/core`.
  * @returns {Promise<Partial<Record<import('@nodevu/aliases').Alias, Range>>>}
  *   A key per range. A range with no releases is left out.
  * @public

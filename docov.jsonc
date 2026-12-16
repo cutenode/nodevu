@@ -1,5 +1,5 @@
 {
-	"$schema": "https://raw.githubusercontent.com/cutenode/docov/v0.2.2/docov.schema.json",
+	"$schema": "https://raw.githubusercontent.com/cutenode/docov/v0.2.4/docov.schema.json",
 	"exclude": [
 		"**/test/**",
 		// generated from the JSDoc by `npm run types`, and TypeScript 7 leaves
@@ -29,6 +29,9 @@
 	"requireDescription": true,
 	// defines the JSDoc tags nodevu uses, so tsdoc-tags only flags unknown ones
 	"tsdocConfig": "tsdoc.json",
+	// lets the tsdoc rules accept the JSDoc {type}s, [optional] and dotted
+	// @param names that `npm run types` builds the types from
+	"tsdocJsdocTypes": true,
 	"rules": {
 		"doc-markdown": "error",
 		"empty-tag-description": "error",
@@ -41,13 +44,12 @@
 		"require-yields": "error",
 		"summary-sentence": "error",
 		"tsdoc-code": "error",
+		"tsdoc-escapes": "error",
+		"tsdoc-html": "error",
 		"tsdoc-inline-tags": "error",
 		"tsdoc-links": "error",
+		"tsdoc-params": "error",
 		"tsdoc-tags": "error",
 		"valid-link": "error",
-		// tsdoc-escapes, tsdoc-html and tsdoc-params stay off: they hold blocks
-		// to TSDoc's grammar, which has no place for the JSDoc {type}s `npm run
-		// types` builds the types from, or for JSDoc's [optional] and dotted
-		// @param names. They can go on once docov can skip those
 	},
 }
