@@ -28,9 +28,9 @@
 		"/types"
 	],
 	"dependencies": {
-		"@nodevu/fetchindex": "^2.0.0",
-		"@nodevu/opt": "^2.0.0",
-		"@nodevu/parsefiles": "^2.0.0",
+		"@nodevu/fetchindex": "^3.0.0",
+		"@nodevu/opt": "^3.0.0",
+		"@nodevu/parsefiles": "^3.0.0",
 		"@types/luxon": "^3.7.6",
 		"luxon": "^3.5.0",
 		"semver": "^7.6.3"
