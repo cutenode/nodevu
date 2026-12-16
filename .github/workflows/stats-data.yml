@@ -1,0 +1,60 @@
+name: Stats data
+
+# commits main's JSDoc and test coverage to the stats-data branch, whose
+# history is the trend. cutenode.io's project stats read the files there
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'cutenode/nodevu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # one run at a time, so two pushes never race to the branch
+    concurrency:
+      group: stats-data
+      cancel-in-progress: false
+    permissions:
+      contents: write # commit to stats-data
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          # no npm cache in a job that can write to the repository
+          package-manager-cache: false
+      - name: Run npm ci
+        run: npm ci
+      # docov.jsonc's scope, every declaration, rather than --scope public: the
+      # root package.json has no exports, so public would count nothing
+      - name: Write docov.json
+        run: |
+          mkdir stats-data
+          npx docov --format json=stats-data/docov.json
+      # every workspace's tests in one c8 run, so the summary is the whole
+      # repo's. .c8rc.json's settings with each workspace as an include, since a
+      # root run would otherwise count tools/ and docs/ too
+      - name: Write coverage-summary.json
+        run: |
+          mapfile -t include < <(jq -r '.workspaces[] | "--include=\(.)/**"' package.json)
+          npx c8 "${include[@]}" --exclude='**/test/**' --exclude='**/coverage/**' --exclude='**/*.d.ts' \
+            --reporter=json-summary --report-dir="$RUNNER_TEMP/coverage" npm test --ws
+          jq '{total: .total | {lines, statements, functions, branches}}' \
+            "$RUNNER_TEMP/coverage/coverage-summary.json" > stats-data/coverage-summary.json
+      - name: Commit to stats-data
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          branch: stats-data
+          folder: stats-data
+          # keep the files a later run doesn't write
+          clean: false
+          force: false
+          commit-message: stats for ${{ github.sha }}

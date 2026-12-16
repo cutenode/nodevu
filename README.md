@@ -28,4 +28,4 @@ Installing needs npm 11.17 or newer, which ships with Node.js 24 and later. `.np
 - `npm run types` type-checks the JSDoc, the tests and the scripts, and writes each module's TypeScript declarations to its `types/` folder. Commit them: CI fails when they're out of date.
 - `npm run docs:dev` builds the docs from `docs/pages/` with [doc-kit](https://doc-kit.nodejs.org/) and serves them locally. `npm run docs` only builds them, into `out/`.
 
-Merging to `main` publishes the docs to GitHub Pages.
+Merging to `main` publishes the docs to GitHub Pages, and commits the JSDoc and test coverage to the `stats-data` branch, which [cutenode.io](https://cutenode.io/nodevu/) reads for its stats.
