@@ -31,7 +31,7 @@
 		"@nodevu/fixtures": "^0.0.0",
 		"@nodevu/ranges": "*",
 		"c8": "^12.0.0",
-		"fast-check": "^4.10.2"
+		"fast-check": "^4.11.0"
 	},
 	"engines": {
 		"node": ">=24"
