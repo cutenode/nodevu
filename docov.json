@@ -1,29 +1,29 @@
 {
-  "documented": 101,
-  "total": 101,
+  "documented": 105,
+  "total": 105,
   "percent": 100.0,
-  "withExamples": 101,
+  "withExamples": 105,
   "examplesPercent": 100.0,
-  "complete": 101,
+  "complete": 105,
   "completePercent": 100.0,
-  "releaseTagged": 47,
+  "releaseTagged": 49,
   "releaseTagsPercent": 100.0,
-  "typed": 34,
+  "typed": 35,
   "typesPercent": 100.0,
   "kinds": {
     "function": {
-      "documented": 34,
-      "total": 34,
+      "documented": 35,
+      "total": 35,
       "percent": 100.0
     },
     "variable": {
-      "documented": 17,
-      "total": 17,
+      "documented": 18,
+      "total": 18,
       "percent": 100.0
     },
     "type": {
-      "documented": 20,
-      "total": 20,
+      "documented": 21,
+      "total": 21,
       "percent": 100.0
     },
     "default": {
@@ -32,8 +32,8 @@
       "percent": 100.0
     },
     "module": {
-      "documented": 28,
-      "total": 28,
+      "documented": 29,
+      "total": 29,
       "percent": 100.0
     }
   },
@@ -1596,6 +1596,70 @@
           "name": "commit",
           "kind": "function",
           "line": 120,
+          "column": 1,
+          "documented": true,
+          "hasDescription": true,
+          "hasExample": true,
+          "paramsDocumented": true,
+          "deprecated": false,
+          "since": null
+        }
+      ]
+    },
+    {
+      "path": "tools/release/scopes.mjs",
+      "documented": 4,
+      "total": 4,
+      "percent": 100.0,
+      "withExamples": 4,
+      "examplesPercent": 100.0,
+      "complete": 4,
+      "completePercent": 100.0,
+      "releaseTagged": 2,
+      "releaseTagsPercent": 100.0,
+      "typed": 1,
+      "typesPercent": 100.0,
+      "items": [
+        {
+          "name": "tools/release/scopes.mjs",
+          "kind": "module",
+          "line": 1,
+          "column": 1,
+          "documented": true,
+          "hasDescription": false,
+          "hasExample": true,
+          "paramsDocumented": null,
+          "deprecated": false,
+          "since": null
+        },
+        {
+          "name": "Manifest",
+          "kind": "type",
+          "line": 21,
+          "column": 1,
+          "documented": true,
+          "hasDescription": true,
+          "hasExample": true,
+          "paramsDocumented": null,
+          "deprecated": false,
+          "since": null
+        },
+        {
+          "name": "fields",
+          "kind": "variable",
+          "line": 47,
+          "column": 1,
+          "documented": true,
+          "hasDescription": true,
+          "hasExample": true,
+          "paramsDocumented": null,
+          "deprecated": false,
+          "since": null
+        },
+        {
+          "name": "unnamedDependents",
+          "kind": "function",
+          "line": 72,
           "column": 1,
           "documented": true,
           "hasDescription": true,
