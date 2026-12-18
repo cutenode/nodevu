@@ -200,8 +200,8 @@ describe('the workspace list', () => {
 	});
 });
 
-// the modules release in lockstep, so each depends on the others' current
-// version. tools/release/ranges.mjs keeps the release branch that way
+// each module depends on the others' current version.
+// tools/release/ranges.mjs keeps the release branch that way
 describe('the ranges the modules depend on each other with', () => {
 	/** @type {Map<string, import('../tools/release/ranges.mjs').Manifest>} */
 	const manifests = new Map(
@@ -241,8 +241,8 @@ describe('the ranges the modules depend on each other with', () => {
 		assert.equal(peerDependencies?.['@nodevu/core'], '^99.0.0');
 	});
 
-	// uppt won't rebuild a release branch that changes a module it doesn't
-	// release, so translate names its siblings with `*`
+	// translate isn't published, so it names its siblings with `*` and takes
+	// whatever the workspace has
 	it('leave a `*` range alone', () => {
 		const aliases = manifests.get('aliases/package.json');
 

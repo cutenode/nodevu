@@ -40,8 +40,10 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # the PR title check requires a scope: `ci(deps):`
     commit-message:
       prefix: ci
+      include: scope
     groups:
       actions:
         patterns: ['*']

@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// every package is released together, so core's version is the docs' version
+// each module has its own version, and the docs show core's
 const { version } = JSON.parse(
 	readFileSync(join(import.meta.dirname, 'core', 'package.json'), 'utf8'),
 );

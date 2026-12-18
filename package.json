@@ -7,7 +7,7 @@
 		"lint:write": "oxlint --fix && oxfmt",
 		"lint:harden": "node --test tools/harden/test/*.test.mjs && harden check -p npm -l strict --json | node tools/harden/check.mjs",
 		"lint:pack": "npm exec --ws -- publint --strict && npm exec --ws -- attw --pack .",
-		"lint:workspaces": "node --test test/workspaces.test.mjs",
+		"lint:workspaces": "node --test test/workspaces.test.mjs test/scopes.test.mjs",
 		"lint:docs": "node --test test/docs-examples.test.mjs",
 		"coverage": "npm run coverage --ws --if-present",
 		"test": "npm run test --ws",

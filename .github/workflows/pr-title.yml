@@ -1,7 +1,7 @@
 name: 'Linter: PR title'
 
 # PRs are squash-merged, so the title becomes the commit uppt reads to pick the
-# next version
+# next version, and its scope picks the modules to release
 on:
   pull_request:
     # synchronize too, so the required check reports on every push
@@ -17,13 +17,31 @@ permissions: {}
 
 jobs:
   conventional-commit:
-    # uppt titles its release PRs with the bare version (`v1.1.1`)
-    if: ${{ github.event_name == 'pull_request' && !startsWith(github.event.pull_request.head.ref, 'release/v') }}
+    # uppt titles its release PRs `chore: release N packages`, with no scope
+    if: ${{ github.event_name == 'pull_request' && !startsWith(github.event.pull_request.head.ref, 'release/') }}
     runs-on: ubuntu-latest
     permissions:
+      contents: read # check out the manifests scopes.mjs reads
       pull-requests: read # read the PR title
     steps:
+      # a commit with no scope releases nothing, so make each title say which
+      # modules it releases, or a scope like `ci` or `deps` for none
       - name: Check the PR title
         uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          requireScope: true
+      - name: Checkout the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Check a breaking title names the modules that depend on it
+        run: node tools/release/scopes.mjs
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}

@@ -50,9 +50,10 @@ jobs:
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ steps.app-token.outputs.token }}
-          title: 'feat: update data'
+          # the `static` scope makes uppt release only @nodevu/static
+          title: 'feat(static): update data'
           body: 'Updates the static data based on a nightly (or manual) run of the build step in GitHub Actions. Unless the data is invalid, this should be good to go.'
           branch: 'nightly'
-          commit-message: 'feat: update data'
+          commit-message: 'feat(static): update data'
           author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
           assignees: bnb
