@@ -47,7 +47,7 @@
 	},
 	"types": "types/index.d.ts",
 	"dependencies": {
-		"@nodevu/fetchindex": "^3.0.1",
+		"@nodevu/fetchindex": "^3.1.0",
 		"@types/luxon": "^3.7.6",
 		"luxon": "^3.5.0"
 	},
