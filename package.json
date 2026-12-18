@@ -50,7 +50,7 @@
 		"@doc-kit/generator-react": "0.5.3",
 		"@docov/cli": "0.2.4",
 		"@lavamoat/harden": "0.9.0",
-		"@oxlint/plugins": "1.96.0",
+		"@oxlint/plugins": "1.97.0",
 		"@types/node": "26.6.12",
 		"@types/semver": "7.8.0",
 		"knip": "6.55.0",
