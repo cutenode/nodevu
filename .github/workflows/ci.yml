@@ -68,7 +68,7 @@ jobs:
             ranges: [*shared, 'ranges/**', 'core/**', 'aliases/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
             static: [*shared, 'static/**', 'core/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
             translate: [*shared, 'translate/**', 'ranges/**', 'core/**', 'aliases/**', 'fetchindex/**', 'opt/**', 'parsefiles/**', 'fixtures/**']
-            # the site shows core's version, which every release bumps
+            # the site shows core's version
             docs: [*shared, 'docs/**', 'doc-kit.config.mjs', 'core/package.json', '.github/workflows/docs.yml']
             workflows: ['.github/**']
             # what the dependency graph reads: the lockfile, the manifests, and

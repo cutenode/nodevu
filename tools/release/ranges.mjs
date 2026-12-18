@@ -1,11 +1,11 @@
 /**
  * @file Points the ranges the modules depend on each other with at each module's current version.
  *
- * uppt bumps every module's `version` on the release branch but leaves these
- * ranges as they were, since it expects `workspace:` ranges, which npm doesn't
- * have. After a major bump they no longer match the workspace, so npm installs
- * the old versions from the registry, and the release would publish modules
- * that depend on them. In GitHub Actions this commits the fix to the branch
+ * uppt bumps the `version` of each module it releases on the release branch
+ * but leaves these ranges as they were, since it expects `workspace:` ranges,
+ * which npm doesn't have. After a major bump they no longer match the
+ * workspace, so npm installs the old versions from the registry, and the
+ * release would publish modules that depend on them. In GitHub Actions this commits the fix to the branch
  * the run is on. Anywhere else it writes the files.
  *
  * @example
