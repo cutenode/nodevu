@@ -15,7 +15,7 @@
 	"v26": {
 		"codename": "Lithium",
 		"lts": {
-			"newest": "v26.15.0",
+			"newest": "v26.15.1",
 			"oldest": "v26.13.0"
 		},
 		"phases": {
