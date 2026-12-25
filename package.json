@@ -45,7 +45,7 @@
 		"fixtures"
 	],
 	"devDependencies": {
-		"@arethetypeswrong/cli": "0.18.5",
+		"@arethetypeswrong/cli": "0.18.6",
 		"@doc-kit/cli": "1.1.1",
 		"@doc-kit/generator-react": "0.5.3",
 		"@docov/cli": "0.2.5",
